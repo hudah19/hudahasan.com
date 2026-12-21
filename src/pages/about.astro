@@ -1,0 +1,58 @@
+---
+import Base from '../layouts/Base.astro';
+import Entry from '../components/Entry.astro';
+import PageHead from '../components/PageHead.astro';
+import SectionTitle from '../components/SectionTitle.astro';
+import { education } from '../data/experience';
+---
+
+<Base title="About">
+  <PageHead title="About" />
+
+  <section class="section" aria-labelledby="background">
+    <SectionTitle id="background">Background</SectionTitle>
+    <div class="grid">
+      <div class="text prose">
+        <p>
+          My interest in community-led systems comes from living in Karachi. The city is underfunded
+          and under-resourced, yet it has come through record floods, crime and state neglect
+          largely because people organise for one another.
+        </p>
+        <p>
+          I studied economics at the Lahore University of Management Sciences, then moved to Toronto
+          for a Master of Design in Strategic Foresight and Innovation at OCAD University. Since
+          then I have worked between research and practice: mapping urban systems on the iCity 2.0
+          project, recording and facilitating workshops, and coordinating design thinking at the
+          University of Toronto’s Innovation Hub.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="education">
+    <SectionTitle id="education">Education</SectionTitle>
+    <div class="entries">
+      {
+        education.map((item) => (
+          <Entry note={[item.period]}>
+            <h3 class="entry-title">{item.school}</h3>
+            <p class="entry-meta">{item.degree}</p>
+            {item.note && <p class="entry-body">{item.note}</p>}
+          </Entry>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="interests">
+    <SectionTitle id="interests">Research and professional interests</SectionTitle>
+    <div class="grid">
+      <ul class="text">
+        <li>Community wealth building and cooperative finance</li>
+        <li>Systems mapping and leverage points</li>
+        <li>Urban data and the future of mobility</li>
+        <li>Facilitation and visual thinking</li>
+      </ul>
+    </div>
+  </section>
+</Base>

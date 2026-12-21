@@ -1,0 +1,16 @@
+---
+// One row of the monograph grid: a marginal note (dates, place, kind) beside
+// the entry's text. Separated from its neighbours by hairlines.
+interface Props {
+  note: (string | undefined)[];
+}
+
+const lines = Astro.props.note.filter(Boolean);
+---
+
+<div class="entry grid">
+  <p class="margin note">{lines.map((line) => <span>{line}</span>)}</p>
+  <div class="text">
+    <slot />
+  </div>
+</div>

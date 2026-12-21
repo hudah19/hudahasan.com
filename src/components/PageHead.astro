@@ -1,0 +1,19 @@
+---
+// The title block at the top of each inner page.
+interface Props {
+  title: string;
+  subtitle?: string;
+  note?: (string | undefined)[];
+}
+
+const { title, subtitle, note = [] } = Astro.props;
+const lines = note.filter(Boolean);
+---
+
+<header class="page-head grid">
+  {lines.length > 0 && <p class="margin note">{lines.map((line) => <span>{line}</span>)}</p>}
+  <div class="text">
+    <h1 class="page-title">{title}</h1>
+    {subtitle && <p class="page-subtitle">{subtitle}</p>}
+  </div>
+</header>

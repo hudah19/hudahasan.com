@@ -1,0 +1,17 @@
+# Private source material: used to write the site's content, never published
+Profile.pdf
+Hasan_Huda_*.pdf
+prompt.docx
+
+# macOS
+.DS_Store
+
+# Build output and dependencies
+node_modules/
+dist/
+.astro/
+.env
+.env.*
+
+# Local tooling
+.claude/launch.json

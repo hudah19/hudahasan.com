@@ -1,0 +1,185 @@
+---
+import Base from '../../layouts/Base.astro';
+import DevNote from '../../components/DevNote.astro';
+import PageHead from '../../components/PageHead.astro';
+import SectionTitle from '../../components/SectionTitle.astro';
+
+// TODO: link to the full paper in OCAD University's open research repository.
+const paperUrl: string | null = null;
+
+const interviewees = [
+  { group: 'Investment cooperative founders', count: 7 },
+  { group: 'Community investment cooperative founders', count: 4 },
+  { group: 'CEDIF and CEDC practitioners', count: 2 },
+  { group: 'Cooperative consultants and educators', count: 2 },
+  { group: 'Community bonds', count: 1 },
+  { group: 'Entrepreneur funded by a cooperative', count: 1 },
+  { group: 'Network organisation', count: 1 },
+];
+const total = interviewees.reduce((sum, row) => sum + row.count, 0);
+
+// The eight themes from the interviews. They are not ranked, so they are not numbered.
+const findings = [
+  {
+    term: 'Regulatory restrictions',
+    text: 'Securities rules written to protect retail investors make it costly and complicated for small co-ops to raise money from their own members.',
+  },
+  {
+    term: 'Regulatory relationships',
+    text: 'Where provincial and municipal authorities formally recognise investment co-ops and offer incentives such as tax credits, raising capital gets easier.',
+  },
+  {
+    term: 'Risk aversion',
+    text: 'Residents doubt the legitimacy and safety of unfamiliar local investments, and people with little disposable income cannot afford the risk.',
+  },
+  {
+    term: 'Deal flow precarity',
+    text: 'Co-ops often have capital but no project to fund, or a project but no capital, while still owing their members a return.',
+  },
+  {
+    term: 'Community buy-in',
+    text: 'CICs take hold most easily in smaller towns and in places where people already know and trust one another.',
+  },
+  {
+    term: 'Unawareness',
+    text: 'Few investors or entrepreneurs know CICs exist, as a way to build wealth or as a source of funding.',
+  },
+  {
+    term: 'Partnerships in the existing system',
+    text: 'Ties with community economic development, cooperative and social finance organisations give CICs promotion, tools and resources they could not reach alone.',
+  },
+  {
+    term: 'Misconceptions',
+    text: 'People confuse investing in a CIC with donating to charity, although members are repaid and gain community benefits besides.',
+  },
+];
+---
+
+<Base
+  title="Community Investment Cooperatives"
+  description="Major research project on the barriers and enablers for community investment cooperatives in Ontario, by Huda Hasan."
+>
+  <PageHead
+    title="Community Investment Cooperatives"
+    subtitle="Building resilience within communities"
+    note={['Major research project, 2025', 'OCAD University', 'Supervised by Dr. Nabil Harfoush']}
+  />
+
+  <section class="section" aria-labelledby="problem">
+    <SectionTitle id="problem">The problem</SectionTitle>
+    <div class="grid">
+      <div class="text prose">
+        <p>
+          Ontario has a long-running problem with capital flight: money saved in a community is
+          invested somewhere else, while ownership of housing and businesses concentrates at the
+          top. Community investment cooperatives offer an alternative. Residents of a town or city
+          pool their money and invest it in local businesses for a modest financial, social or
+          environmental return.
+        </p>
+        <p>
+          Most CICs today are in British Columbia and Alberta. This project asked what stands in the
+          way of them taking hold in Ontario.
+        </p>
+        <ol>
+          <li>
+            What are the barriers and enablers in the uptake of community investment cooperatives
+            among individuals in Ontario?
+          </li>
+          <li>
+            What community-based organisations build financial capital, provincially and
+            nationally, and what enables their growth?
+          </li>
+          <li>What are the barriers and enablers for existing community investment cooperatives?</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="method">
+    <SectionTitle id="method">Methodology</SectionTitle>
+    <div class="grid">
+      <div class="text prose">
+        <p>
+          CICs sit where several fields meet and are still new, so there is no single source of
+          data on them. The study was qualitative and systems-level: a review of the literature on
+          community economic development, community wealth building and cooperative finance;
+          interviews with practitioners; and a survey of retail investors on their awareness of,
+          and interest in, local investment.
+        </p>
+        <table class="data-table">
+          <caption>People interviewed</caption>
+          <thead>
+            <tr><th scope="col">Group</th><th scope="col" class="num">People</th></tr>
+          </thead>
+          <tbody>
+            {
+              interviewees.map((row) => (
+                <tr>
+                  <th scope="row">{row.group}</th>
+                  <td class="num">{row.count}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+          <tfoot>
+            <tr><th scope="row">Total</th><td class="num">{total}</td></tr>
+          </tfoot>
+        </table>
+        <p>
+          The barriers and enablers from the interviews were mapped as a system of relationships
+          and feedback loops, then read through Donella Meadows’ framework of leverage points to
+          find where an intervention would have the most effect.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="findings">
+    <SectionTitle id="findings">What the interviews showed</SectionTitle>
+    <div class="grid">
+      <dl class="text findings">
+        {
+          findings.map((item) => (
+            <div>
+              <dt>{item.term}</dt>
+              <dd>{item.text}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </section>
+
+  <DevNote>
+    Add one or two of the systems maps from the paper here (the relational map of barriers and
+    enablers, and the leverage points figure). Export them as SVG or PNG into public/images/.
+  </DevNote>
+
+  <section class="section" aria-labelledby="outcomes">
+    <SectionTitle id="outcomes">Outcomes</SectionTitle>
+    <div class="grid">
+      <div class="text prose">
+        <p>
+          No single factor drives change here. Growing CICs takes alignment across institutions,
+          residents, private capital and regulators, and those with the most power need to do the
+          most to make room for them. The paper argues that CICs belong to a wider shift toward
+          relational economies: systems built on trust, reciprocity and shared stewardship of
+          resources.
+        </p>
+        <p>
+          It closes with four directions for future research: the legal and financial design of
+          CICs, compared with models such as Spain’s social economy and the UK’s community shares;
+          what makes people trust local investment; long-term studies of CICs’ social, economic and
+          environmental impact; and digital tools for forming and running them.
+        </p>
+        {
+          paperUrl && (
+            <p>
+              <a href={paperUrl}>Read the full paper</a>
+            </p>
+          )
+        }
+      </div>
+    </div>
+  </section>
+</Base>

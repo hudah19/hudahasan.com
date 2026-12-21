@@ -1,0 +1,15 @@
+---
+// Visible only while running `npm run dev`. Use it to mark content still to be
+// written; it never appears on the published site.
+const show = import.meta.env.DEV;
+---
+
+{
+  show && (
+    <div class="grid">
+      <p class="text dev-note">
+        <slot />
+      </p>
+    </div>
+  )
+}

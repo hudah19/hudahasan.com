@@ -1,0 +1,495 @@
+/*
+  Design tokens
+  -------------
+  Palette: limestone paper, charcoal ink, one verdigris accent (oxidised
+  copper, the colour of civic fixtures; used only for links, focus and the
+  current page).
+  Type: Newsreader (serif, optical sizes) for headings and reading text;
+  Schibsted Grotesk for metadata, navigation and marginal notes.
+  Layout: a monograph page. A narrow margin column carries dates, places and
+  notes beside a single reading column. Everything is left-aligned.
+*/
+
+:root {
+  --paper: #eeede8;
+  --ink: #2a2c2e;
+  --ink-soft: #5e6064;
+  --rule: #c9c7c0;
+  --verdigris: #3f6b63;
+
+  --serif: 'Newsreader Variable', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+  --sans: 'Schibsted Grotesk Variable', 'Helvetica Neue', Arial, sans-serif;
+
+  /* Type scale (px at 16px root): 14 · 16 · 19 · 24 · 30 · 48 */
+  --step--1: 0.875rem;
+  --step-0: 1rem;
+  --step-1: 1.1875rem;
+  --step-2: 1.5rem;
+  --step-3: 1.875rem;
+  --step-4: 3rem;
+
+  --measure: 35rem;
+  --margin-col: 11rem;
+  --gutter: 3rem;
+  --page-max: 66rem;
+  --page-pad: clamp(1.25rem, 5vw, 3rem);
+
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: var(--step-1);
+  line-height: 1.6;
+  font-optical-sizing: auto;
+  font-kerning: normal;
+  font-variant-numeric: oldstyle-nums proportional-nums;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd,
+figure,
+blockquote {
+  margin: 0;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+/* ---------- Links and focus ---------- */
+
+a {
+  color: inherit;
+  text-decoration-line: underline;
+  text-decoration-color: var(--verdigris);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+}
+
+a:hover {
+  color: var(--verdigris);
+  text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--verdigris);
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: absolute;
+  left: var(--page-pad);
+  top: -4rem;
+  padding: 0.5rem 0.75rem;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--sans);
+  font-size: var(--step--1);
+  z-index: 10;
+}
+
+.skip-link:focus {
+  top: 0.75rem;
+}
+
+/* ---------- Page frame ---------- */
+
+.frame {
+  max-width: var(--page-max);
+  margin-inline: auto;
+  padding-inline: var(--page-pad);
+}
+
+/* The two-column monograph grid: margin notes | reading column */
+.grid {
+  display: grid;
+  grid-template-columns: var(--margin-col) minmax(0, var(--measure));
+  column-gap: var(--gutter);
+}
+
+.grid > .margin {
+  grid-column: 1;
+}
+
+.grid > .text {
+  grid-column: 2;
+}
+
+/* ---------- Running head (site header) ---------- */
+
+.masthead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem 2rem;
+  padding-block: 1.5rem 1.25rem;
+  border-bottom: 1px solid var(--rule);
+  font-family: var(--sans);
+  font-size: var(--step--1);
+}
+
+.masthead-name {
+  font-family: var(--serif);
+  font-size: var(--step-1);
+  text-decoration: none;
+}
+
+.masthead nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.masthead nav a {
+  text-decoration: none;
+  color: var(--ink-soft);
+}
+
+.masthead nav a:hover {
+  color: var(--ink);
+}
+
+.masthead nav a[aria-current='page'] {
+  color: var(--ink);
+  text-decoration-line: underline;
+  text-decoration-thickness: 2px;
+}
+
+/* ---------- Main content rhythm ---------- */
+
+main {
+  padding-block: 4.5rem 6rem;
+}
+
+.section + .section {
+  margin-top: 4.5rem;
+}
+
+.page-head {
+  margin-bottom: 3.5rem;
+}
+
+.page-title {
+  font-size: var(--step-4);
+  font-weight: 380;
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+}
+
+.page-subtitle {
+  margin-top: 0.75rem;
+  font-size: var(--step-2);
+  font-style: italic;
+  font-weight: 350;
+  line-height: 1.3;
+  color: var(--ink-soft);
+}
+
+.section-title {
+  font-size: var(--step-3);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  margin-bottom: 1.5rem;
+}
+
+.text > p + p,
+.prose > p + p {
+  margin-top: 1.1em;
+}
+
+.text > p + ol,
+.text > p + ul,
+.text > p + table,
+.text > p + dl,
+.text > ol + p,
+.text > ul + p,
+.text > table + p,
+.text > dl + p {
+  margin-top: 1.25em;
+}
+
+.lede {
+  font-size: var(--step-2);
+  line-height: 1.45;
+  font-weight: 360;
+}
+
+.muted {
+  color: var(--ink-soft);
+}
+
+/* Marginal notes: small sans, aligned to the first line of the text beside them */
+.note {
+  font-family: var(--sans);
+  font-size: var(--step--1);
+  line-height: 1.5;
+  padding-top: 0.3rem;
+  font-variant-numeric: lining-nums;
+}
+
+.note > span {
+  display: block;
+}
+
+.note > span + span {
+  color: var(--ink-soft);
+}
+
+/* ---------- Entries (a row of margin note + text, separated by hairlines) ---------- */
+
+.entries {
+  max-width: calc(var(--margin-col) + var(--gutter) + var(--measure));
+  border-top: 1px solid var(--rule);
+}
+
+.entry {
+  padding-block: 1.5rem 1.75rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.entry-title {
+  font-size: var(--step-2);
+  font-weight: 420;
+  line-height: 1.25;
+}
+
+.entry-title a {
+  text-decoration-thickness: 1px;
+}
+
+.entry-meta {
+  margin-top: 0.25rem;
+  font-family: var(--sans);
+  font-size: var(--step--1);
+  color: var(--ink-soft);
+}
+
+.entry-body {
+  margin-top: 0.75rem;
+}
+
+/* ---------- Lists, tables, definition lists ---------- */
+
+.text ul,
+.text ol,
+ul.text,
+ol.text {
+  padding-left: 1.25em;
+}
+
+.text li + li {
+  margin-top: 0.4em;
+}
+
+.findings {
+  border-top: 1px solid var(--rule);
+}
+
+.findings > div {
+  padding-block: 1rem 1.1rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.findings dt {
+  font-weight: 500;
+}
+
+.findings dd {
+  margin-top: 0.2rem;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--sans);
+  font-size: var(--step--1);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.data-table caption {
+  text-align: left;
+  font-family: var(--serif);
+  font-size: var(--step-0);
+  font-style: italic;
+  color: var(--ink-soft);
+  padding-bottom: 0.6rem;
+}
+
+.data-table th,
+.data-table td {
+  padding: 0.55rem 0;
+  border-bottom: 1px solid var(--rule);
+  text-align: left;
+  font-weight: 400;
+  vertical-align: baseline;
+}
+
+.data-table thead th {
+  color: var(--ink-soft);
+}
+
+.data-table .num {
+  text-align: right;
+  padding-left: 1rem;
+}
+
+.data-table tfoot td,
+.data-table tfoot th {
+  font-weight: 600;
+  border-bottom: none;
+}
+
+/* ---------- Home: the title page ---------- */
+
+.title-page {
+  row-gap: 2.5rem;
+  margin-bottom: 6rem;
+}
+
+.display {
+  grid-column: 1 / -1;
+  font-size: clamp(3.75rem, 13vw, 9.5rem);
+  font-weight: 300;
+  font-variation-settings: 'opsz' 72;
+  line-height: 0.92;
+  letter-spacing: -0.035em;
+}
+
+.display-line {
+  display: block;
+}
+
+/* The surname steps in to start on the reading column: the grid made visible */
+.display-line + .display-line {
+  padding-left: calc(var(--margin-col) + var(--gutter));
+}
+
+.title-page .note {
+  align-self: start;
+  padding-top: 0.55rem;
+}
+
+/* ---------- Buttons (used once, on Contact) ---------- */
+
+.button {
+  display: inline-block;
+  padding: 0.7rem 1.2rem 0.75rem;
+  border: 1px solid var(--ink);
+  font-family: var(--sans);
+  font-size: var(--step-0);
+  text-decoration: none;
+}
+
+.button:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+/* Shown only while running `npm run dev`, to flag content still to be written */
+.dev-note {
+  padding: 0.75rem 1rem;
+  border: 1px dashed var(--verdigris);
+  font-family: var(--sans);
+  font-size: var(--step--1);
+  color: var(--verdigris);
+}
+
+/* ---------- Colophon (footer) ---------- */
+
+.colophon {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  padding-block: 1.5rem 2.5rem;
+  border-top: 1px solid var(--rule);
+  font-family: var(--sans);
+  font-size: var(--step--1);
+  color: var(--ink-soft);
+}
+
+/* ---------- Small screens: margin notes move above the text ---------- */
+
+@media (max-width: 52rem) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .grid > .margin,
+  .grid > .text {
+    grid-column: 1;
+  }
+
+  .note {
+    padding-top: 0;
+    margin-bottom: 0.4rem;
+  }
+
+  .note > span {
+    display: inline;
+  }
+
+  .note > span + span::before {
+    content: ', ';
+  }
+
+  .display-line + .display-line {
+    padding-left: 0.6em;
+  }
+
+  .title-page {
+    row-gap: 1.5rem;
+    margin-bottom: 4rem;
+  }
+
+  main {
+    padding-block: 3rem 4rem;
+  }
+}
+
+/* ---------- Print: the page as a document ---------- */
+
+@media print {
+  .masthead nav,
+  .skip-link,
+  .dev-note {
+    display: none;
+  }
+
+  body {
+    background: #fff;
+    font-size: 11pt;
+  }
+
+  a {
+    text-decoration: none;
+  }
+}

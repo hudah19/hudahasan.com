@@ -1,0 +1,14 @@
+---
+// A section heading set on the reading column, with an optional marginal note.
+interface Props {
+  id?: string;
+  note?: string;
+}
+
+const { id, note } = Astro.props;
+---
+
+<div class="grid">
+  {note && <p class="margin note"><span>{note}</span></p>}
+  <h2 class="text section-title" id={id}><slot /></h2>
+</div>

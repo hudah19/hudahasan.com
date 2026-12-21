@@ -1,0 +1,24 @@
+---
+import Base from '../../layouts/Base.astro';
+import Entry from '../../components/Entry.astro';
+import PageHead from '../../components/PageHead.astro';
+import { projects } from '../../data/projects';
+---
+
+<Base title="Projects">
+  <PageHead title="Projects" />
+
+  <div class="entries">
+    {
+      projects.map((project) => (
+        <Entry note={[project.year, project.kind]}>
+          <h2 class="entry-title">
+            <a href={`/projects/${project.slug}/`}>{project.title}</a>
+          </h2>
+          {project.subtitle && <p class="entry-meta">{project.subtitle}</p>}
+          <p class="entry-body">{project.summary}</p>
+        </Entry>
+      ))
+    }
+  </div>
+</Base>
