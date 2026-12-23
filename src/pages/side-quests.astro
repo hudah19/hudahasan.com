@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import Entry from '../components/Entry.astro';
+import PageHead from '../components/PageHead.astro';
+import SectionTitle from '../components/SectionTitle.astro';
+import { volunteering } from '../data/side-quests';
+---
+
+<Base title="Side quests" description="Volunteer experience and other side quests by Huda Hasan.">
+  <PageHead title="Side quests" />
+
+  <section class="section" aria-labelledby="volunteering">
+    <SectionTitle id="volunteering">Volunteer experience</SectionTitle>
+    <div class="entries">
+      {
+        volunteering.map((item) => (
+          <Entry note={[item.period]}>
+            <h3 class="entry-title">
+              {item.url ? <a href={item.url}>{item.title}</a> : item.title}
+            </h3>
+            {item.detail && <p class="entry-meta">{item.detail}</p>}
+            {item.summary && <p class="entry-body">{item.summary}</p>}
+          </Entry>
+        ))
+      }
+    </div>
+  </section>
+</Base>

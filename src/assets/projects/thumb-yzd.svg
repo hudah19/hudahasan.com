@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="630" viewBox="0 0 840 630">
+  <path d="M96 176 296 122 392 470 188 526Z" fill="#d79922"/>
+  <path d="M130 208 280 168 328 344 178 386Z" fill="#efe2ba"/>
+  <path d="M200 338 196 282 232 236 276 262 282 318Z" fill="#4056a1"/>
+  <path d="M224 332 220 296 246 288 254 324Z" fill="#efe2ba"/>
+  <path d="M206 428l130 -35M216 464l92 -25" stroke="#2a2c2e" stroke-width="11" stroke-linecap="round"/>
+  <path d="M546 122 744 178 650 528 446 470Z" fill="#c5cbe3"/>
+  <path d="M562 168 710 210 662 386 512 344Z" fill="#efe2ba"/>
+  <path d="M592 334 602 290 616 294 606 338Z" fill="#2a2c2e"/>
+  <path d="M572 262 600 212 640 206 666 242 652 288 610 300 578 288Z" fill="#f13c20"/>
+  <path d="M510 392l130 36M500 428l92 26" stroke="#2a2c2e" stroke-width="11" stroke-linecap="round"/>
+  <path d="M314 86 528 80 534 482 306 486Z" fill="#f13c20" stroke="#4056a1" stroke-width="14" stroke-linejoin="round"/>
+  <path d="M342 120 500 116 504 322 340 326Z" fill="#efe2ba"/>
+  <path d="M414 136 428 136 440 200 492 238 490 258 438 240 432 284 452 302 450 314 422 304 392 314 390 302 410 284 402 240 352 258 350 238 402 200Z" fill="#4056a1"/>
+  <path d="M350 372l140 -3M350 412l96 -2" stroke="#efe2ba" stroke-width="11" stroke-linecap="round"/>
+</svg>

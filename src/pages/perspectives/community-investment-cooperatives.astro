@@ -1,0 +1,90 @@
+---
+import Base from '../../layouts/Base.astro';
+import Figure from '../../components/Figure.astro';
+import PageHead from '../../components/PageHead.astro';
+import leveragePoints from '../../assets/projects/cic-leverage-points.jpg';
+import relationalMap from '../../assets/projects/cic-relational-map.jpg';
+
+// Five of the twelve leverage points in the paper, from least to most powerful.
+const leverage = [
+  { name: 'Numbers', text: 'Set clearer impact targets' },
+  { name: 'Information', text: 'Pool data on CICs in one place' },
+  { name: 'Rules', text: 'Change co-op and securities law' },
+  { name: 'Goals', text: 'Look beyond GDP growth' },
+  { name: 'Mindset', text: 'From passive donor to active local investor' },
+];
+
+const paperUrl = 'https://openresearch.ocadu.ca/id/eprint/4712/';
+---
+
+<Base
+  title="Community Investment Cooperatives"
+  description="Major research project on the barriers and enablers for community investment cooperatives in Ontario, by Huda Hasan."
+>
+  <PageHead
+    title="Community Investment Cooperatives"
+    subtitle="Building resilience within communities"
+    note={['Major research project, 2025', 'OCAD University']}
+  />
+
+  <div class="grid">
+    <div class="text prose">
+      <p>
+        In a community investment cooperative, or CIC, residents pool their savings and invest in local
+        businesses. Most are in British Columbia and Alberta. I interviewed 18 people who work in the field
+        to find out what stands in the way in Ontario.
+      </p>
+    </div>
+  </div>
+
+  <Figure
+    src={relationalMap}
+    alt="Twelve circles joined by curved arrows. Barriers: regulatory restrictions, regulatory relationships, deal flow precarity, unawareness, misconceptions and risk aversion. Enablers: community buy-in and partnerships in the existing system. Four more are unmarked: volunteer burnout, ad hoc funding collection, resource gaps and community dynamics."
+    onPaper
+    enlarge
+  >
+    Barriers in rust, enablers in green. Lines show how each affects the others: green for a positive
+    relationship, rust for a negative one, and thicker for a stronger one.
+  </Figure>
+
+  <div class="grid">
+    <div class="text prose">
+      <p>
+        Securities rules make it costly for a small co-op to raise money from its own members. Few people
+        know CICs exist, and some mistake them for charity. They take hold where neighbours already trust
+        one another.
+      </p>
+    </div>
+  </div>
+
+  <figure class="figure figure-wide">
+    <div class="diagram">
+      <ol class="line rise">
+        {
+          leverage.map((point, index) => (
+            <li style={`--level: ${index + 1}`}>
+              <strong>{point.name}</strong>
+              {point.text}
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+    <figcaption class="note">
+      Where to step in, from least to most powerful: five of the twelve leverage points in the paper,
+      after Donella Meadows. <a href={leveragePoints.src}>View the full diagram</a>
+    </figcaption>
+  </figure>
+
+  <div class="grid">
+    <div class="text prose">
+      <p>
+        No single fix is enough. Regulators, institutions, investors and residents have to move together,
+        and those with the most power need to do the most to make room.
+      </p>
+      <p>
+        <a href={paperUrl}>Read the full paper</a>, in OCAD University’s Open Research Repository.
+      </p>
+    </div>
+  </div>
+</Base>

@@ -1,0 +1,84 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+
+const phases = [
+  { name: 'Discover', text: 'Horizon scan, existing reports, sessions with staff' },
+  { name: 'Define', text: 'Hundreds of codes, sorted into 23 themes' },
+  { name: 'Develop', text: 'Fourteen recommendations' },
+  { name: 'Deliver', text: 'A five-phase roadmap' },
+];
+const roadmap = [
+  'Foundation and planning',
+  'Capacity building and strategic planning',
+  'Technology and innovation integration',
+  'Partnerships and collaboration',
+  'Digital enhancement',
+];
+---
+
+<Base
+  title="Building capacity to innovate"
+  description="A six-week innovation project with North York Community House on building innovation into the everyday work of a non-profit, by Huda Hasan and team at OCAD University."
+>
+  <PageHead
+    title="Building capacity to innovate"
+    subtitle="The Business Innovation Initiative for North York Community House"
+    note={['Innovation consultant, May–June 2024', 'OCAD University']}
+  />
+
+  <div class="grid">
+    <div class="text prose">
+      <p>
+        North York Community House (NYCH) is a Toronto non-profit that supports newcomers to Canada. It
+        asked how to spread innovation across the organisation and design services with its communities.
+      </p>
+    </div>
+  </div>
+
+  <figure class="figure figure-wide">
+    <div class="diagram">
+      <svg class="diamonds" viewBox="0 0 784 230" aria-hidden="true">
+        <path d="M2 115 196 4v222Z" fill="var(--blue)" opacity=".2"></path>
+        <path d="M390 115 196 4v222Z" fill="var(--blue)" opacity=".4"></path>
+        <path d="M394 115 588 4v222Z" fill="var(--blue)" opacity=".6"></path>
+        <path d="M782 115 588 4v222Z" fill="var(--blue)" opacity=".85"></path>
+      </svg>
+      <ol class="phases">
+        {
+          phases.map((phase) => (
+            <li>
+              <strong>{phase.name}</strong>
+              {phase.text}
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+    <figcaption class="note">
+      Six weeks of work, following the Design Council’s Double Diamond.
+    </figcaption>
+  </figure>
+
+  <div class="grid">
+    <div class="text prose">
+      <p>
+        The research kept pointing inward. To design well with others, an organisation first needs the
+        time and trust to try new things itself. So we changed the question.
+      </p>
+      <blockquote>
+        How might NYCH strengthen its internal capacities to bolster innovation processes in order to
+        subsequently create effective co-design with its communities?
+      </blockquote>
+    </div>
+  </div>
+
+  <figure class="figure figure-wide">
+    <div class="diagram">
+      <ol class="line">{roadmap.map((stage) => <li>{stage}</li>)}</ol>
+    </div>
+    <figcaption class="note">
+      The roadmap we gave NYCH’s senior leadership. Phases can be reordered as funding changes.
+    </figcaption>
+  </figure>
+</Base>

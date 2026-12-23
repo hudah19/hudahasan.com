@@ -1,11 +1,11 @@
 /*
   Design tokens
   -------------
-  Palette: limestone paper, charcoal ink, one verdigris accent (oxidised
-  copper, the colour of civic fixtures; used only for links, focus and the
-  current page).
-  Type: Newsreader (serif, optical sizes) for headings and reading text;
-  Schibsted Grotesk for metadata, navigation and marginal notes.
+  Palette: limestone paper and charcoal ink, with five poster colours. Blue is
+  the accent everywhere (links, focus, diagrams). Red, mustard, cream and lilac
+  belong to pictures: the mobile on Home and the project images.
+  Type: Playfair Display for headings, subtitles and pull quotes; Montserrat
+  for everything else.
   Layout: a monograph page. A narrow margin column carries dates, places and
   notes beside a single reading column. Everything is left-aligned.
 */
@@ -15,24 +15,31 @@
   --ink: #2a2c2e;
   --ink-soft: #5e6064;
   --rule: #c9c7c0;
-  --verdigris: #3f6b63;
 
-  --serif: 'Newsreader Variable', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
-  --sans: 'Schibsted Grotesk Variable', 'Helvetica Neue', Arial, sans-serif;
+  --blue: #4056a1;
+  --red: #f13c20;
+  --mustard: #d79922;
+  --cream: #efe2ba;
+  --lilac: #c5cbe3;
+  --accent: var(--blue);
 
-  /* Type scale (px at 16px root): 14 · 16 · 19 · 24 · 30 · 48 */
-  --step--1: 0.875rem;
+  --heading: 'Playfair Display Variable', Didot, 'Bodoni 72', Georgia, serif;
+  --body: 'Montserrat Variable', 'Avenir Next', 'Helvetica Neue', Arial, sans-serif;
+
+  /* Type scale (px at 16px root): 13 · 16 · 19 · 24 · 30 · 44 */
+  --step--1: 0.8125rem;
   --step-0: 1rem;
   --step-1: 1.1875rem;
   --step-2: 1.5rem;
   --step-3: 1.875rem;
-  --step-4: 3rem;
+  --step-4: 2.75rem;
 
   --measure: 35rem;
   --margin-col: 11rem;
   --gutter: 3rem;
   --page-max: 66rem;
   --page-pad: clamp(1.25rem, 5vw, 3rem);
+  --main-top: 4.5rem;
 
   color-scheme: light;
 }
@@ -52,12 +59,11 @@ body {
   margin: 0;
   background: var(--paper);
   color: var(--ink);
-  font-family: var(--serif);
-  font-size: var(--step-1);
-  line-height: 1.6;
-  font-optical-sizing: auto;
+  font-family: var(--body);
+  font-size: var(--step-0);
+  line-height: 1.7;
   font-kerning: normal;
-  font-variant-numeric: oldstyle-nums proportional-nums;
+  font-variant-numeric: lining-nums proportional-nums;
   text-rendering: optimizeLegibility;
 }
 
@@ -80,23 +86,33 @@ svg {
   max-width: 100%;
 }
 
+h1,
+h2,
+h3,
+.entry-title,
+.page-subtitle,
+blockquote {
+  font-family: var(--heading);
+  text-wrap: balance;
+}
+
 /* ---------- Links and focus ---------- */
 
 a {
   color: inherit;
   text-decoration-line: underline;
-  text-decoration-color: var(--verdigris);
+  text-decoration-color: var(--accent);
   text-decoration-thickness: 1px;
   text-underline-offset: 0.22em;
 }
 
 a:hover {
-  color: var(--verdigris);
+  color: var(--accent);
   text-decoration-thickness: 2px;
 }
 
 :focus-visible {
-  outline: 2px solid var(--verdigris);
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
 
@@ -107,7 +123,6 @@ a:hover {
   padding: 0.5rem 0.75rem;
   background: var(--ink);
   color: var(--paper);
-  font-family: var(--sans);
   font-size: var(--step--1);
   z-index: 10;
 }
@@ -144,19 +159,17 @@ a:hover {
 .masthead {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
   gap: 0.75rem 2rem;
-  padding-block: 1.5rem 1.25rem;
+  padding-block: 1.125rem 1rem;
   border-bottom: 1px solid var(--rule);
-  font-family: var(--sans);
   font-size: var(--step--1);
 }
 
-.masthead-name {
-  font-family: var(--serif);
-  font-size: var(--step-1);
-  text-decoration: none;
+.logo {
+  width: auto;
+  height: 2.5rem;
 }
 
 .masthead nav ul {
@@ -185,10 +198,11 @@ a:hover {
 /* ---------- Main content rhythm ---------- */
 
 main {
-  padding-block: 4.5rem 6rem;
+  padding-block: var(--main-top) 6rem;
 }
 
-.section + .section {
+.section + .section,
+.entries + .section {
   margin-top: 4.5rem;
 }
 
@@ -198,16 +212,16 @@ main {
 
 .page-title {
   font-size: var(--step-4);
-  font-weight: 380;
-  line-height: 1.05;
-  letter-spacing: -0.015em;
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
 }
 
 .page-subtitle {
   margin-top: 0.75rem;
   font-size: var(--step-2);
   font-style: italic;
-  font-weight: 350;
+  font-weight: 400;
   line-height: 1.3;
   color: var(--ink-soft);
 }
@@ -215,8 +229,7 @@ main {
 .section-title {
   font-size: var(--step-3);
   font-weight: 400;
-  line-height: 1.15;
-  letter-spacing: -0.01em;
+  line-height: 1.2;
   margin-bottom: 1.5rem;
 }
 
@@ -236,23 +249,20 @@ main {
   margin-top: 1.25em;
 }
 
-.lede {
-  font-size: var(--step-2);
-  line-height: 1.45;
-  font-weight: 360;
-}
-
 .muted {
   color: var(--ink-soft);
 }
 
+/* Keep a little space above a heading reached by a link */
+[id] {
+  scroll-margin-top: 1.5rem;
+}
+
 /* Marginal notes: small sans, aligned to the first line of the text beside them */
 .note {
-  font-family: var(--sans);
   font-size: var(--step--1);
   line-height: 1.5;
   padding-top: 0.3rem;
-  font-variant-numeric: lining-nums;
 }
 
 .note > span {
@@ -277,7 +287,7 @@ main {
 
 .entry-title {
   font-size: var(--step-2);
-  font-weight: 420;
+  font-weight: 500;
   line-height: 1.25;
 }
 
@@ -287,9 +297,12 @@ main {
 
 .entry-meta {
   margin-top: 0.25rem;
-  font-family: var(--sans);
   font-size: var(--step--1);
   color: var(--ink-soft);
+}
+
+.text > .entry-meta + .entry-meta {
+  margin-top: 0.15rem;
 }
 
 .entry-body {
@@ -309,92 +322,352 @@ ol.text {
   margin-top: 0.4em;
 }
 
-.findings {
-  border-top: 1px solid var(--rule);
+/* ---------- Project lists: note | title and summary | image ---------- */
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 3.5rem 2.5rem;
+  padding: 0;
+  list-style: none;
 }
 
-.findings > div {
-  padding-block: 1rem 1.1rem;
-  border-bottom: 1px solid var(--rule);
+.project-image {
+  display: block;
+  aspect-ratio: 4 / 3;
+  margin-bottom: 1.25rem;
+  background: var(--plate, var(--cream));
 }
 
-.findings dt {
-  font-weight: 500;
+/* Pictures that open a page tip slightly, like paper pinned at one point */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  a.project-image {
+    transition: rotate 0.2s;
+  }
+
+  a.project-image:hover {
+    rotate: -1deg;
+  }
 }
 
-.findings dd {
-  margin-top: 0.2rem;
-}
-
-.data-table {
+.project-image img {
   width: 100%;
-  border-collapse: collapse;
-  font-family: var(--sans);
-  font-size: var(--step--1);
-  font-variant-numeric: lining-nums tabular-nums;
+  height: 100%;
+  object-fit: cover;
 }
 
-.data-table caption {
-  text-align: left;
-  font-family: var(--serif);
-  font-size: var(--step-0);
+/* Black-and-white photos take the colour behind them */
+.project-image .photo {
+  mix-blend-mode: multiply;
+}
+
+/* ---------- Project pages: quotations, figures, credits ---------- */
+
+/* A question or statement the project turned on */
+.text blockquote {
+  margin-block: 1.6rem;
+  font-size: var(--step-2);
   font-style: italic;
-  color: var(--ink-soft);
-  padding-bottom: 0.6rem;
-}
-
-.data-table th,
-.data-table td {
-  padding: 0.55rem 0;
-  border-bottom: 1px solid var(--rule);
-  text-align: left;
   font-weight: 400;
-  vertical-align: baseline;
+  line-height: 1.4;
 }
 
-.data-table thead th {
+.figure {
+  margin-block: 3.5rem;
+}
+
+.figure img {
+  width: 100%;
+  height: auto;
+}
+
+/* Diagrams drawn on white take the colour of the paper */
+.figure .on-paper {
+  mix-blend-mode: multiply;
+}
+
+/* By default the caption sits in the margin, as notes do beside text */
+.figure figcaption {
+  padding-top: 0;
   color: var(--ink-soft);
 }
 
-.data-table .num {
-  text-align: right;
-  padding-left: 1rem;
+.figure figcaption a {
+  color: var(--ink);
 }
 
-.data-table tfoot td,
-.data-table tfoot th {
+/* Wide figures span both columns, with the caption below */
+.figure-wide {
+  max-width: calc(var(--margin-col) + var(--gutter) + var(--measure));
+}
+
+.figure-wide figcaption {
+  max-width: var(--measure);
+  margin-top: 0.75rem;
+}
+
+.figure-row {
+  display: grid;
+  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.figure-label,
+.diagram {
+  font-size: var(--step--1);
+  line-height: 1.5;
+}
+
+.figure-label {
+  margin-top: 0.6rem;
+  color: var(--ink-soft);
+}
+
+.figure-title,
+.diagram strong {
+  display: block;
+  color: var(--ink);
   font-weight: 600;
-  border-bottom: none;
+}
+
+.after-text {
+  margin-top: 3rem;
+}
+
+.credits {
+  padding-top: 1rem;
+  border-top: 1px solid var(--rule);
+  font-size: var(--step--1);
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+
+/* ---------- Diagrams redrawn from project slides ---------- */
+
+.diagram + figcaption {
+  margin-top: 1.25rem;
+}
+
+.diagram ol {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--ink-soft);
+}
+
+/* Five models as steps: taller means more private involvement and risk */
+.steps {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.steps li {
+  display: grid;
+  grid-template-rows: 11rem auto;
+  align-items: end;
+}
+
+.steps li > div:last-child {
+  align-self: start;
+  padding-top: 0.7rem;
+  border-top: 1px solid var(--ink);
+  margin-right: -1rem;
+  padding-right: 1rem;
+}
+
+.steps li:last-child > div:last-child {
+  margin-right: 0;
+}
+
+.steps .bar {
+  height: calc(var(--level) * 20%);
+  background: color-mix(in srgb, var(--accent) calc(10% + var(--level) * 18%), var(--paper));
+}
+
+.steps em {
+  display: block;
+  margin-top: 0.4rem;
+}
+
+/* The Double Diamond: each half is one phase */
+.phases {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.diamonds {
+  width: 100%;
+  height: auto;
+  margin-bottom: 1rem;
+}
+
+/* Five points on a line: level for stages in time, or climbing (`rise`) for growing power */
+.line {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.line li {
+  position: relative;
+  padding-top: 1.75rem;
+  color: var(--ink);
+}
+
+.line li::before {
+  content: '';
+  position: absolute;
+  top: 0.4rem;
+  left: 0;
+  right: -1rem;
+  border-top: 1px solid var(--ink);
+}
+
+.line li:last-child::before {
+  right: calc(100% - 0.8rem);
+}
+
+.line li::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+/* Work done by hand: hollow dots */
+.line-open li::after {
+  border: 1.5px solid var(--ink);
+  background: var(--paper);
+}
+
+/* Three stages, each with its own small picture */
+.flow {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.diagram .flow {
+  gap: 2rem;
+}
+
+.flow svg {
+  width: 100%;
+  max-width: 13rem;
+  margin-bottom: 0.9rem;
+}
+
+.flow .cut,
+.flow .arrow,
+.flow .fold {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.flow .cut {
+  stroke: var(--paper);
+  stroke-width: 5;
+}
+
+.flow .arrow {
+  stroke: var(--ink);
+  stroke-width: 3;
+}
+
+.flow .fold {
+  stroke: var(--ink);
+  stroke-width: 4;
+}
+
+.rise {
+  --climb: 2.25rem;
+  position: relative;
+}
+
+.rise li {
+  --drop: calc((5 - var(--level)) * var(--climb));
+  padding-top: calc(var(--drop) + 1.75rem);
+  color: inherit;
+}
+
+.rise li::after {
+  top: var(--drop);
+}
+
+.rise li::before {
+  display: none;
+}
+
+/* The slope runs from the centre of the first dot to the centre of the last */
+.rise::before {
+  content: '';
+  position: absolute;
+  top: 0.4rem;
+  left: 0.4rem;
+  width: calc((100% + 1rem) * 0.8);
+  height: calc(var(--climb) * 4);
+  background: linear-gradient(
+    to bottom right,
+    transparent calc(50% - 1px),
+    var(--ink) 50%,
+    transparent calc(50% + 1px)
+  );
 }
 
 /* ---------- Home: the title page ---------- */
 
+/* The name, with the mobile hanging from its letters */
 .title-page {
-  row-gap: 2.5rem;
-  margin-bottom: 6rem;
+  --name-size: clamp(5.5rem, 16.5vw, 8rem);
+  margin-top: -1.75rem;
+  text-align: center;
 }
 
 .display {
-  grid-column: 1 / -1;
-  font-size: clamp(3.75rem, 13vw, 9.5rem);
-  font-weight: 300;
-  font-variation-settings: 'opsz' 72;
-  line-height: 0.92;
-  letter-spacing: -0.035em;
+  color: var(--blue);
+  font-size: var(--name-size);
+  font-weight: 400;
+  line-height: 0.95;
+  letter-spacing: -0.025em;
 }
 
-.display-line {
-  display: block;
+/* As large as fits in the window along with the name */
+.title-art {
+  width: min(100%, clamp(34rem, (100svh - 17.5rem) * 1.4, 52rem));
+  margin: calc(-0.07 * var(--name-size)) auto 0;
 }
 
-/* The surname steps in to start on the reading column: the grid made visible */
-.display-line + .display-line {
-  padding-left: calc(var(--margin-col) + var(--gutter));
+.title-art figcaption {
+  margin-top: 0.75rem;
+  color: var(--ink-soft);
+  visibility: hidden;
 }
 
-.title-page .note {
-  align-self: start;
-  padding-top: 0.55rem;
+/* Only promise a surprise when the script is running */
+[data-mobile-ready] .title-art figcaption {
+  visibility: visible;
+}
+
+.title-art button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.title-art button:hover {
+  color: var(--ink);
+}
+
+/* ---------- About ---------- */
+
+/* Two paragraphs are the whole page, so they are set at the size of an introduction */
+.large {
+  font-size: var(--step-1);
+  line-height: 1.7;
 }
 
 /* ---------- Buttons (used once, on Contact) ---------- */
@@ -403,7 +676,6 @@ ol.text {
   display: inline-block;
   padding: 0.7rem 1.2rem 0.75rem;
   border: 1px solid var(--ink);
-  font-family: var(--sans);
   font-size: var(--step-0);
   text-decoration: none;
 }
@@ -415,11 +687,11 @@ ol.text {
 
 /* Shown only while running `npm run dev`, to flag content still to be written */
 .dev-note {
+  margin-top: 1.5rem;
   padding: 0.75rem 1rem;
-  border: 1px dashed var(--verdigris);
-  font-family: var(--sans);
+  border: 1px dashed var(--accent);
   font-size: var(--step--1);
-  color: var(--verdigris);
+  color: var(--accent);
 }
 
 /* ---------- Colophon (footer) ---------- */
@@ -431,7 +703,6 @@ ol.text {
   gap: 0.5rem 2rem;
   padding-block: 1.5rem 2.5rem;
   border-top: 1px solid var(--rule);
-  font-family: var(--sans);
   font-size: var(--step--1);
   color: var(--ink-soft);
 }
@@ -453,6 +724,10 @@ ol.text {
     margin-bottom: 0.4rem;
   }
 
+  .page-head .note {
+    margin-bottom: 0.9rem;
+  }
+
   .note > span {
     display: inline;
   }
@@ -461,17 +736,147 @@ ol.text {
     content: ', ';
   }
 
-  .display-line + .display-line {
-    padding-left: 0.6em;
+  .figure > .text {
+    order: -1;
   }
 
-  .title-page {
-    row-gap: 1.5rem;
-    margin-bottom: 4rem;
+  .steps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .steps li {
+    grid-template: auto / 7rem minmax(0, 1fr);
+    column-gap: 1rem;
+    align-items: start;
+  }
+
+  .steps .bar {
+    width: calc(var(--level) * 20%);
+    height: 1.25rem;
+    justify-self: end;
+  }
+
+  .steps li > div:last-child,
+  .steps li:last-child > div:last-child {
+    margin: 0;
+    padding: 0 0 0 1rem;
+    border-top: 0;
+    border-left: 1px solid var(--ink);
+  }
+
+  .figure figcaption {
+    margin: 0.75rem 0 0;
+  }
+
+  :root {
+    --main-top: 3rem;
   }
 
   main {
-    padding-block: 3rem 4rem;
+    padding-bottom: 4rem;
+  }
+}
+
+@media (max-width: 34rem) {
+  /* The name on two lines, and the mobile from edge to edge */
+  .title-page {
+    --name-size: clamp(5rem, 25vw, 9.5rem);
+    margin-top: 0;
+  }
+
+  .display {
+    margin-top: -0.12em;
+    text-align: left;
+  }
+
+  .display-line {
+    display: block;
+  }
+
+  .display-line + .display-line {
+    padding-left: 0.35em;
+  }
+
+  .title-art {
+    width: auto;
+    margin: calc(-0.15 * var(--name-size)) calc(-1 * var(--page-pad) + 0.25rem) 0;
+  }
+
+  .gallery {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 2.75rem;
+  }
+
+  .entry-title {
+    font-size: 1.3125rem;
+  }
+
+  .figure-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .figure-row.labelled {
+    gap: 1.25rem;
+  }
+
+  .labelled .figure-cell {
+    display: grid;
+    grid-template-columns: 8rem minmax(0, 1fr);
+    column-gap: 1rem;
+  }
+
+  .labelled .figure-label {
+    margin-top: 0;
+  }
+
+  .phases {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .line,
+  .flow {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .flow li {
+    display: grid;
+    grid-template-columns: 7rem minmax(0, 1fr);
+    column-gap: 1.25rem;
+    align-items: center;
+  }
+
+  .flow svg {
+    margin-bottom: 0;
+  }
+
+  .line li {
+    padding: 0 0 0.5rem 1.75rem;
+  }
+
+  .line li::before,
+  .line li:last-child::before {
+    top: 0.4rem;
+    right: auto;
+    bottom: -1.4rem;
+    left: 0.4rem;
+    border-top: 0;
+    border-left: 1px solid var(--ink);
+  }
+
+  .line li:last-child::before {
+    display: none;
+  }
+
+  .line li::after {
+    top: 0.25rem;
+  }
+
+  .rise::before {
+    display: none;
+  }
+
+  .rise li:not(:last-child)::before {
+    display: block;
   }
 }
 

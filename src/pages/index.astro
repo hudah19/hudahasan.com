@@ -1,64 +1,19 @@
 ---
 import Base from '../layouts/Base.astro';
-import Entry from '../components/Entry.astro';
-import SectionTitle from '../components/SectionTitle.astro';
-import { site } from '../data/site';
+import HangingMobile from '../components/HangingMobile.astro';
 ---
 
 <Base>
-  <section class="title-page grid" aria-labelledby="name">
+  <section class="title-page" aria-labelledby="name">
     <h1 class="display" id="name">
-      <span class="display-line">Huda</span>
+      <span class="display-line">Huda</span>{' '}
       <span class="display-line">Hasan</span>
     </h1>
-    <p class="margin note">
-      <span>{site.location}</span>
-      <span>MDes, Strategic Foresight and Innovation</span>
-    </p>
-    <div class="text">
-      <p class="lede">
-        Designer and researcher in strategic foresight. I map how capital, data and policy move
-        through communities, and look for the places where a small change can shift the whole
-        system.
-      </p>
-    </div>
-  </section>
-
-  <section class="section" aria-labelledby="selected">
-    <SectionTitle id="selected">Selected work</SectionTitle>
-    <div class="entries">
-      <Entry note={['2025', 'Major research project']}>
-        <h3 class="entry-title">
-          <a href="/projects/community-investment-cooperatives/">Community Investment Cooperatives</a>
-        </h3>
-        <p class="entry-body">
-          Why local investment co-ops struggle to take hold in Ontario, and where the system could
-          make room for them. Interviews with 18 practitioners, mapped against Donella Meadows’
-          leverage points.
-        </p>
-      </Entry>
-      <Entry note={['2023–2026', 'Research assistantship']}>
-        <h3 class="entry-title">
-          <a href="/experience/#research">iCity 2.0: Urban data science for future mobility</a>
-        </h3>
-        <p class="entry-body">
-          Three years at OCAD University with a team of researchers, architects, technologists and
-          community developers.
-        </p>
-      </Entry>
-      <Entry note={['2026', 'Design thinking']}>
-        <h3 class="entry-title">
-          <a href="/experience/">Innovation Hub, University of Toronto</a>
-        </h3>
-        <p class="entry-body">Design Thinking Coordinator.</p>
-      </Entry>
-      <Entry note={['2024', 'Graphic recording']}>
-        <h3 class="entry-title"><a href="/experience/">Generative AI in mass banking</a></h3>
-        <p class="entry-body">
-          Drew the conversation live at a workshop of banking executives, academics and data
-          professionals.
-        </p>
-      </Entry>
-    </div>
+    <figure class="title-art">
+      <HangingMobile />
+      <figcaption class="note">
+        <button type="button" data-nudge>Click on an element for a surprise</button>
+      </figcaption>
+    </figure>
   </section>
 </Base>

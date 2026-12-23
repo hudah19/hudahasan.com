@@ -1,0 +1,19 @@
+---
+import Base from '../../layouts/Base.astro';
+import ProjectEntry from '../../components/ProjectEntry.astro';
+import { projects } from '../../data/projects';
+---
+
+<Base title="Work" description="Selected projects by Huda Hasan in strategic foresight and design.">
+  {/* The gallery fills the page, so its headings start at the left edge with the pictures */}
+  <header class="page-head">
+    <h1 class="page-title">Work</h1>
+  </header>
+
+  <section class="section" aria-labelledby="projects">
+    <h2 class="section-title" id="projects">Selected projects</h2>
+    <ul class="gallery">
+      {projects.map((project) => <ProjectEntry project={project} as="h3" />)}
+    </ul>
+  </section>
+</Base>

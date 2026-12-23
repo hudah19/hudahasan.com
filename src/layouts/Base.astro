@@ -1,8 +1,10 @@
 ---
-import '@fontsource-variable/newsreader/opsz.css';
-import '@fontsource-variable/newsreader/opsz-italic.css';
-import '@fontsource-variable/schibsted-grotesk';
+import '@fontsource-variable/playfair-display/wght.css';
+import '@fontsource-variable/playfair-display/wght-italic.css';
+import '@fontsource-variable/montserrat/wght.css';
+import '@fontsource-variable/montserrat/wght-italic.css';
 import '../styles/global.css';
+import Logo from '../components/Logo.astro';
 import { site, nav } from '../data/site';
 
 interface Props {
@@ -41,7 +43,7 @@ const isCurrent = (href: string) => {
 
     <header class="frame">
       <div class="masthead">
-        <a class="masthead-name" href="/">{site.name}</a>
+        <a class="masthead-logo" href="/" aria-label={`${site.name}, home`}><Logo /></a>
         <nav aria-label="Main">
           <ul>
             {
@@ -65,7 +67,7 @@ const isCurrent = (href: string) => {
     <footer class="frame">
       <div class="colophon">
         <p>{site.name}, {site.location}</p>
-        <p>Set in Newsreader and Schibsted Grotesk.</p>
+        <p>Set in Playfair Display and Montserrat.</p>
       </div>
     </footer>
   </body>

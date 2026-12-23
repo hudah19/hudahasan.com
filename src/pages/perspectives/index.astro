@@ -1,0 +1,49 @@
+---
+import Base from '../../layouts/Base.astro';
+import Entry from '../../components/Entry.astro';
+import PageHead from '../../components/PageHead.astro';
+import SectionTitle from '../../components/SectionTitle.astro';
+import { publications, talks } from '../../data/perspectives';
+---
+
+<Base title="Perspectives" description="Publications and conference talks by Huda Hasan.">
+  <PageHead title="Perspectives" />
+
+  <section class="section" aria-labelledby="publications">
+    <SectionTitle id="publications">Publications</SectionTitle>
+    <div class="entries">
+      {
+        publications.map((item) => (
+          <Entry note={[item.year]}>
+            <h3 class="entry-title">
+              {item.url ? <a href={item.url}>{item.title}</a> : item.title}
+            </h3>
+            {item.authors && <p class="entry-meta">{item.authors}</p>}
+            <p class="entry-meta">{item.venue}</p>
+            {item.fullText && (
+              <p class="entry-meta">
+                <a href={item.fullText}>Read the full paper</a>
+              </p>
+            )}
+          </Entry>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="talks">
+    <SectionTitle id="talks">Presentations and talks</SectionTitle>
+    <div class="entries">
+      {
+        talks.map((item) => (
+          <Entry note={[item.year]}>
+            <h3 class="entry-title">
+              {item.url ? <a href={item.url}>{item.title}</a> : item.title}
+            </h3>
+            <p class="entry-meta">{item.event}</p>
+          </Entry>
+        ))
+      }
+    </div>
+  </section>
+</Base>

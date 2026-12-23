@@ -1,0 +1,98 @@
+---
+import Base from '../../layouts/Base.astro';
+import DevNote from '../../components/DevNote.astro';
+import PageHead from '../../components/PageHead.astro';
+
+// In order, from least to most private-sector involvement and risk.
+const models = [
+  {
+    name: 'Friends of the park',
+    text: 'The city owns it. Partners run it.',
+    example: 'Friends of High Park, Toronto',
+  },
+  {
+    name: 'Tactical urbanism',
+    text: 'A private partner builds it, then hands it over.',
+    example: 'plazaPOPS, Toronto',
+  },
+  {
+    name: 'Conservancy',
+    text: 'A non-profit runs it. A partner manages the money.',
+    example: 'Bryant Park, New York',
+  },
+  {
+    name: 'Private, public, people',
+    text: 'The city regulates, a developer invests, residents co-manage.',
+    example: 'Community benefits agreements',
+  },
+  {
+    name: 'Co-op or land trust',
+    text: 'Residents set the rules, and the community comes to own the land.',
+    example: 'Chinatown Community Land Trust',
+  },
+];
+---
+
+<Base
+  title="Governing shared urban space"
+  description="Five governance models for privately owned, publicly accessible spaces, and the digital public infrastructure each one needs. Research by Huda Hasan and colleagues."
+>
+  <PageHead
+    title="Governing shared urban space"
+    subtitle="Digital public infrastructure for private-public urban governance models"
+    note={['Research, 2026', 'Visual Analytics Lab', 'OCAD University']}
+  />
+
+  <div class="grid">
+    <div class="text prose">
+      <p>
+        Some parks and plazas belong to private owners who must keep them open to everyone. Who should run
+        them, and what shared digital systems do they need? We reviewed case studies, interviewed experts
+        in design, planning and public space, and compared five models.
+      </p>
+    </div>
+  </div>
+
+  <figure class="figure figure-wide">
+    <div class="diagram">
+      <ol class="steps">
+        {
+          models.map((model, index) => (
+            <li style={`--level: ${index + 1}`}>
+              <div class="bar" />
+              <div>
+                <strong>{model.name}</strong>
+                {model.text}
+                <em>{model.example}</em>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+    <figcaption class="note">
+      The bigger the bar, the more involvement and risk the private side takes on. Redrawn from our
+      slides, after the Canadian Council for Public-Private Partnerships.
+    </figcaption>
+  </figure>
+
+  <div class="grid">
+    <div class="text prose">
+      <p>
+        All five need some of the same things, such as digital identity, payments and data exchange. But a
+        conservancy also needs sales terminals and sensors, while a land trust needs public Wi-Fi and a
+        portal for its volunteers. One standard will not fit them all.
+      </p>
+    </div>
+  </div>
+
+  <div class="grid after-text">
+    <p class="text credits">
+      Funded by the Ontario Research Fund – Research Excellence (iCity 2.0), Mitacs, DiamondCorp and
+      Northcrest Developments. Presented at the 10th International Conference on Urban e-Planning, April
+      2026.
+    </p>
+  </div>
+
+  <DevNote>Add a link to the paper if it is published.</DevNote>
+</Base>

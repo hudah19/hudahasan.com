@@ -2,11 +2,11 @@
 
 export const site = {
   name: 'Huda Hasan',
-  tagline: 'Strategic foresight and design research',
+  tagline: 'Facilitation, design thinking and innovation',
   description:
-    'Huda Hasan is a designer and researcher in strategic foresight, working on systems mapping, community economic development and urban futures. Based in Toronto.',
+    'Huda Hasan is a consultant with experience in facilitation, design thinking, innovation and strategic foresight. Based in Toronto.',
   location: 'Toronto, Ontario',
-  email: 'hudahasan199@gmail.com',
+  email: 'hudahasan3@outlook.com',
   links: {
     linkedin: 'https://www.linkedin.com/in/hudahasan',
     // Add these when you have them, e.g. 'https://scholar.google.com/citations?user=...'
@@ -18,8 +18,8 @@ export const site = {
 export const nav = [
   { href: '/', label: 'Home' },
   { href: '/about/', label: 'About' },
-  { href: '/projects/', label: 'Projects' },
-  { href: '/experience/', label: 'Experience' },
-  { href: '/volunteering/', label: 'Volunteering' },
+  { href: '/work/', label: 'Work' },
+  { href: '/perspectives/', label: 'Perspectives' },
+  { href: '/side-quests/', label: 'Side quests' },
   { href: '/contact/', label: 'Contact' },
 ];

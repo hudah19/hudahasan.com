@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="630" viewBox="0 0 840 630">
+  <path d="M414 92 427 91 431 150 411 151Z" fill="#2a2c2e"/>
+  <path d="M416 82 372 50 364 98ZM426 80 454 40 474 84ZM430 94 476 108 440 144ZM412 96 370 118 408 144Z" fill="#d79922"/>
+  <path d="M404 86 421 74 437 88 432 108 410 110Z" fill="#4056a1"/>
+  <path d="M216 214 252 208 260 300 224 306ZM584 192 620 188 630 278 594 284Z" fill="#d79922"/>
+  <path d="M266 162 562 140 586 372 284 396Z" fill="#f13c20"/>
+  <path d="M302 194 530 177 546 312 314 330Z" fill="#efe2ba"/>
+  <g fill="none" stroke="#2a2c2e" stroke-width="13" stroke-linecap="round">
+    <path d="M338 246q28 30 58 -4M448 238q30 28 58 -5"/>
+    <path d="M394 286q30 22 62 -5" stroke-width="10"/>
+  </g>
+  <path d="M322 362l24 -2M368 358l24 -2M414 355l24 -2M460 351l24 -2M506 348l24 -2" stroke="#c5cbe3" stroke-width="10" stroke-linecap="round"/>
+  <path d="M214 470Q400 502 622 572M626 470Q440 502 218 572" fill="none" stroke="#2a2c2e" stroke-width="13" stroke-linecap="round"/>
+  <path d="M330 508Q352 440 432 436 414 508 330 508ZM510 514Q488 582 408 586 426 514 510 514Z" fill="#4056a1"/>
+  <path d="M244 492 186 526 112 480 152 460 100 424 160 424 162 366 204 408 248 388Z" fill="#4056a1"/>
+  <path d="M596 492 654 526 728 480 688 460 740 424 680 424 678 366 636 408 592 388Z" fill="#d79922"/>
+</svg>

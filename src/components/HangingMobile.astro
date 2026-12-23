@@ -1,0 +1,575 @@
+---
+// The home page illustration: a mobile of cut-paper pieces from Huda's work.
+//
+// How it is built: each `.sway` group turns around its own (0, 0). Groups are
+// nested the way the mobile hangs, so a push on one piece travels to the rest.
+// The script at the bottom does the moving, and gives each piece something kind to
+// say (the lines are in data/affirmations.ts). Without it, the picture stands still.
+//
+// A button marked `data-nudge` elsewhere on the page nudges a piece at random.
+---
+
+<div class="hanging">
+  <svg
+    class="mobile"
+    viewBox="0 0 980 700"
+    role="img"
+    aria-label="A hanging mobile of cut-paper shapes: an eye, a sleeping robot, a small city around a tower, a feedback loop, a plane, a kite, a potted plant growing coins, and speech bubbles."
+  >
+    <g transform="translate(506 0)">
+      <g class="sway">
+        <path class="string" d="M0,0V62"></path>
+        <g transform="translate(0 62)">
+          <g class="sway arm">
+            <!-- Left end: arm B, with the eye and the robot -->
+            <g transform="translate(-300 26)">
+              <g class="sway">
+                <path class="string" d="M0,0V38"></path>
+                <g transform="translate(0 38)">
+                  <g class="sway arm">
+                    <g transform="translate(-92 14)">
+                      <g class="sway piece" data-piece="eye">
+                        <path class="string" d="M0,0V40"></path>
+                        <g transform="translate(0 40)">
+                          <path class="b" d="M-104,58Q-62,8 2,0Q66,4 106,62Q60,112 -4,114Q-68,108 -104,58Z"></path>
+                          <path class="p" d="M-78,58Q-42,26 1,23Q48,26 80,61Q40,90 -3,92Q-48,88 -78,58Z"></path>
+                          <path class="m" d="M-31,54L-22,33L-2,25L20,30L34,48L33,68L18,84L-4,88L-24,78Z"></path>
+                          <path class="b" d="M-17,54L-8,40L8,38L21,50L20,66L7,76L-9,73Z"></path>
+                          <path class="k" d="M-6,55L3,47L13,54L12,65L1,68Z"></path>
+                          <path class="p" d="M7,46l9,-3l-1,9z"></path>
+                          <path class="cut" d="M-27,46l9,4M-14,31l5,9M8,27l-1,10M27,38l-8,7M35,58l-12,0M27,77l-8,-8M6,87l0,-10M-17,83l5,-9M-29,66l10,-3"></path>
+                          <path class="cut" d="M-62,34l6,8M-44,22l5,9M-24,13l3,9M26,12l-2,8M48,22l-4,8M68,36l-6,7M-64,82l7,-6M-42,95l4,-8M-18,103l2,-8M10,105l-1,-8M36,99l-4,-8M60,88l-6,-6"></path>
+                          <path class="r" d="M-74,100l-22,27l32,-15z"></path>
+                          <path class="m" d="M-46,115l-15,33l28,-25z"></path>
+                          <path class="r" d="M-14,122l-3,36l18,-34z"></path>
+                          <path class="m" d="M20,121l13,32l5,-36z"></path>
+                          <path class="r" d="M52,111l26,24l-10,-34z"></path>
+                        </g>
+                        <!-- a small weight under the eye -->
+                        <g transform="translate(-52 170)">
+                          <g class="sway">
+                            <path class="string" d="M0,14V66"></path>
+                            <path class="m" d="M-29,96L-20,74L1,66L23,74L31,97L21,118L-1,127L-22,118Z"></path>
+                            <path class="cut" d="M-18,97Q0,84 20,97Q0,110 -18,97Z"></path>
+                            <path class="string" d="M0,127V146"></path>
+                            <path class="b" d="M-1,146L20,180L-23,178Z"></path>
+                          </g>
+                        </g>
+                      </g>
+                    </g>
+                    <g transform="translate(100 16)">
+                      <g class="sway piece" data-piece="robot">
+                        <path class="string" d="M0,0V92"></path>
+                        <g transform="translate(0 92) scale(0.92)">
+                          <path class="k" d="M-3,14L3,14L4,42L-4,42Z"></path>
+                          <path class="m" d="M-3,-3L-19,-15L-23,3Z"></path>
+                          <path class="m" d="M4,-4L15,-19L22,-2Z"></path>
+                          <path class="m" d="M5,4L24,10L10,24Z"></path>
+                          <path class="m" d="M-5,5L-22,14L-6,25Z"></path>
+                          <path class="b" d="M-7,-2L0,-7L7,-1L5,8L-4,9Z"></path>
+                          <path class="r" d="M-60,46L54,38L63,130L-53,138Z"></path>
+                          <path class="c" d="M-45,60L42,54L47,108L-40,114Z"></path>
+                          <path class="ink" d="M-31,79q10,12 21,-1M9,76q11,12 21,-1"></path>
+                          <path class="ink thin" d="M-11,95q13,10 27,-2"></path>
+                          <path class="r" d="M-32,92l9,-2l-3,8zM27,88l9,-2l-3,8z"></path>
+                          <path class="cut" d="M-42,125l7,0M-24,124l7,0M-6,123l7,-1M12,122l7,-1M30,120l7,-1M46,119l5,0"></path>
+                          <path class="m" d="M-78,76L-65,74L-61,110L-75,112Z"></path>
+                          <path class="m" d="M64,66L78,64L82,100L68,102Z"></path>
+                          <path class="k" d="M-18,143L22,140L25,157L-19,160Z"></path>
+                          <path class="cut" d="M-17,151L24,148"></path>
+                          <path class="l" d="M-46,167L50,161L57,220L-51,226Z"></path>
+                          <path class="r" d="M4,212L-15,193L-9,181L2,184L13,179L22,190Z"></path>
+                          <path class="ink thin" d="M-39,179l12,-1M-40,189l9,-1M33,173l12,-1"></path>
+                          <path class="b" d="M-53,170L-66,173L-76,212L-62,215Z"></path>
+                          <path class="b" d="M57,163L70,164L83,202L70,206Z"></path>
+                          <path class="m" d="M-78,217l15,3l-4,14l-14,-4z"></path>
+                          <path class="m" d="M71,211l15,-4l4,13l-14,5z"></path>
+                        </g>
+                      </g>
+                    </g>
+                    <path class="rod" d="M-92,14Q-4,-15 100,16"></path>
+                    <circle class="joint" r="5"></circle>
+                  </g>
+                </g>
+              </g>
+            </g>
+
+            <!-- Middle: the city, and arm E hanging from under it -->
+            <g transform="translate(0 0)">
+              <g class="sway piece" data-piece="city">
+                <path class="string" d="M0,0V92"></path>
+                <g transform="translate(0 92) scale(0.9)">
+                  <path class="k" d="M-2,0L2,0L6,54L-5,54Z"></path>
+                  <path class="r" d="M-19,58L18,54L28,71L17,86L-17,88L-27,74Z"></path>
+                  <path class="cut" d="M-19,73l7,-1M-7,72l7,-1M5,71l7,-1M16,70l5,0"></path>
+                  <path class="b" d="M-8,91L9,90L17,206L-16,206Z"></path>
+                  <path class="cut" d="M0,100L1,200"></path>
+                  <path class="m" d="M-99,134L-60,127L-57,206L-97,206Z"></path>
+                  <path class="p" d="M-90,144l10,-2l0,12l-10,1zM-74,141l9,-2l1,12l-10,2zM-89,164l10,-1l0,12l-10,1zM-73,161l9,-1l1,12l-10,1zM-88,184l10,-1l0,12l-10,1zM-72,182l10,-1l0,12l-10,1z"></path>
+                  <path class="r" d="M-53,165L-36,142L-19,163L-20,206L-53,206Z"></path>
+                  <path class="cut" d="M-50,166L-22,164"></path>
+                  <path class="p" d="M-42,180l12,-1l0,27l-12,0z"></path>
+                  <path class="l" d="M21,116L57,126L55,206L23,206Z"></path>
+                  <path class="b" d="M29,130l8,2l0,9l-8,-1zM43,134l7,2l0,8l-7,-1zM29,150l8,1l0,9l-8,0zM43,152l7,1l0,8l-7,0zM30,170l7,0l0,9l-7,0zM43,170l7,0l0,9l-7,0z"></path>
+                  <path class="k" d="M61,152L101,145L99,206L61,206Z"></path>
+                  <path class="c" d="M69,161l24,-4l0,7l-24,3zM69,175l23,-3l0,7l-23,2zM69,189l23,-2l0,7l-23,1z"></path>
+                  <path class="b" d="M-116,212L116,210L98,234L44,254L2,270L-60,252L-102,234Z"></path>
+                  <path class="cut" d="M-90,224q12,-8 24,0t24,0t24,0t24,0t24,0t24,0t24,-1M-54,240q12,-8 24,0t24,0t24,0t24,-1"></path>
+                </g>
+
+                <g transform="translate(2 334)">
+                  <g class="sway">
+                    <path class="string" d="M0,0V52"></path>
+                    <g transform="translate(0 52)">
+                      <g class="sway arm">
+                        <g transform="translate(-104 16)">
+                          <g class="sway piece" data-piece="plant">
+                            <path class="string" d="M0,0V24M0,24L-55,140M0,24L57,136"></path>
+                            <g transform="translate(0 18)">
+                              <path class="ink" d="M-2,122Q-8,84 -30,60M2,122Q4,80 14,52M4,122Q14,96 42,86"></path>
+                              <path class="b" d="M-6,120Q-22,84 -76,86Q-62,120 -6,120Z"></path>
+                              <path class="cut" d="M-14,115Q-34,98 -62,93M-38,100l-8,8M-28,104l-4,-10"></path>
+                              <path class="l" d="M6,120Q30,98 74,106Q58,130 6,120Z"></path>
+                              <path class="ink thin" d="M14,117Q34,108 60,110"></path>
+                              <path class="m" d="M-50,52L-42,36L-26,34L-15,46L-18,62L-32,70L-46,65Z"></path>
+                              <path class="cut" d="M-33,42l1,20"></path>
+                              <path class="m" d="M-6,34L2,16L20,12L34,24L33,42L19,54L2,50Z"></path>
+                              <path class="cut" d="M13,22l2,22"></path>
+                              <path class="r" d="M34,82L40,69L54,68L62,79L57,92L43,94Z"></path>
+                              <path class="cut" d="M48,74l0,13"></path>
+                              <path class="r" d="M-60,122L62,118L58,136L-57,140Z"></path>
+                              <path class="m" d="M-54,145L56,141L40,196L-37,199Z"></path>
+                              <path class="p" d="M-44,152l16,0l-7,17zM-22,151l17,0l-8,17zM1,150l17,0l-8,17zM24,149l17,-1l-8,18z"></path>
+                              <path class="cut" d="M-40,181L43,177"></path>
+                            </g>
+                          </g>
+                        </g>
+                        <g transform="translate(120 14)">
+                          <g class="sway piece" data-piece="talk">
+                            <path class="string" d="M0,0V34"></path>
+                            <g transform="translate(0 34)">
+                              <path class="l" d="M-74,10L72,-2L84,68L-6,78L-36,110L-34,82L-68,84Z"></path>
+                              <path class="ink" d="M-54,30q9,-12 18,0t18,0t18,0t18,-1t18,-1t16,-1"></path>
+                              <path class="ink" d="M-52,58l12,-11l12,11l12,-12l12,11l12,-12l12,11l12,-12l12,11"></path>
+                              <path class="r" d="M28,86L112,76L118,122L94,125L98,148L72,128L34,132Z"></path>
+                              <path class="p" d="M46,103l9,-4l5,8l-8,6zM67,101l9,-4l5,8l-8,6zM89,98l9,-4l5,8l-8,6z"></path>
+                            </g>
+                          </g>
+                        </g>
+                        <path class="rod" d="M-104,16Q-8,-15 120,14"></path>
+                        <circle class="joint" r="5"></circle>
+                      </g>
+                    </g>
+                  </g>
+                </g>
+              </g>
+            </g>
+
+            <!-- Right end: arm C, with the loop, plane and kite -->
+            <g transform="translate(302 -12)">
+              <g class="sway">
+                <path class="string" d="M0,0V34"></path>
+                <g transform="translate(0 34)">
+                  <g class="sway arm">
+                    <g transform="translate(-80 13)">
+                      <g class="sway piece" data-piece="loop">
+                        <path class="string" d="M0,0V52"></path>
+                        <g transform="translate(0 56)">
+                          <path class="loop-r" d="M-40,54A42,42 0 0 1 26,14"></path>
+                          <path class="r" d="M22,-6L54,24L16,34Z"></path>
+                          <path class="loop-b" d="M40,40A42,42 0 0 1 -26,80"></path>
+                          <path class="b" d="M-22,100L-54,70L-16,60Z"></path>
+                          <path class="m" d="M-13,46L1,35L14,44L11,59L-7,61Z"></path>
+                        </g>
+                        <g transform="translate(-2 150)">
+                          <g class="sway piece" data-piece="plane">
+                            <path class="string" d="M0,0V56"></path>
+                            <g transform="translate(0 54)">
+                              <path class="r" d="M-76,26Q-48,4 8,3L50,-22L66,-24L62,24Q24,48 -36,46Q-68,42 -76,26Z"></path>
+                              <path class="p" d="M-52,18l11,-3l0,9l-13,2zM-32,14l9,-1l0,9l-9,1zM-15,12l9,0l0,9l-9,0zM2,11l9,0l0,9l-9,0zM19,10l9,-1l0,9l-9,1z"></path>
+                              <path class="b" d="M-18,31L26,27L6,82L-16,86Z"></path>
+                              <path class="cut" d="M-8,38L-6,76M4,36L0,70"></path>
+                              <path class="m" d="M-82,0l8,0l1,52l-8,1z"></path>
+                              <path class="k" d="M-88,22l12,-1l0,10l-12,1z"></path>
+                            </g>
+                          </g>
+                        </g>
+                      </g>
+                    </g>
+                    <g transform="translate(94 18)">
+                      <g class="sway piece" data-piece="kite">
+                        <path class="string" d="M0,0V64"></path>
+                        <g transform="translate(0 62)">
+                          <path class="b" d="M-3,0L-3,70L-66,68Z"></path>
+                          <path class="m" d="M4,2L66,66L4,70Z"></path>
+                          <path class="r" d="M-65,75L-3,77L-2,160Z"></path>
+                          <path class="l" d="M4,77L65,73L4,158Z"></path>
+                          <path class="p" d="M-14,30L-14,58L-38,57Z"></path>
+                          <path class="k" d="M15,86L42,84L15,122Z"></path>
+                          <path class="cut" d="M14,28L14,60M24,38L24,60M34,48L34,60M-46,85L-14,86M-36,98L-13,99M-26,111L-13,112"></path>
+                        </g>
+                        <g transform="translate(2 222)">
+                          <g class="sway">
+                            <path class="ink thin" d="M0,-2Q22,22 4,48T8,112"></path>
+                            <path class="r" d="M12,22L-8,12L-6,32ZM12,22L32,14L30,34Z"></path>
+                            <path class="b" d="M4,56L-15,46L-14,66ZM4,56L24,48L22,68Z"></path>
+                            <path class="m" d="M4,92L-14,82L-14,102ZM4,92L24,84L21,104Z"></path>
+                          </g>
+                        </g>
+                      </g>
+                    </g>
+                    <path class="rod" d="M-80,13Q-7,-15.5 94,18"></path>
+                    <circle class="joint" r="5"></circle>
+                  </g>
+                </g>
+              </g>
+            </g>
+
+            <path class="rod" d="M-300,26Q-2,-7 302,-12"></path>
+            <circle class="joint" r="6"></circle>
+          </g>
+        </g>
+      </g>
+    </g>
+  </svg>
+  <p class="affirmation" role="status"></p>
+</div>
+
+<style>
+  .hanging {
+    position: relative;
+  }
+
+  /* A cut-paper speech bubble. The script places it, with its tail at --tail. */
+  .affirmation {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1;
+    width: max-content;
+    max-width: 12.5rem;
+    padding: 0.7rem 1.1rem 0.75rem;
+    color: var(--ink);
+    font-size: var(--step-0);
+    font-weight: 500;
+    line-height: 1.4;
+    text-align: center;
+    text-wrap: balance;
+    transform-origin: var(--tail, 50%) calc(100% + 0.8rem);
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.4s;
+    /* The paper edge left around each cut-out */
+    filter: drop-shadow(2.5px 0 0 var(--paper)) drop-shadow(-2.5px 0 0 var(--paper))
+      drop-shadow(0 2.5px 0 var(--paper)) drop-shadow(0 -2.5px 0 var(--paper));
+  }
+
+  @media (max-width: 34rem) {
+    .affirmation {
+      max-width: 11.25rem;
+      padding: 0.5rem 0.75rem 0.55rem;
+      font-size: 0.875rem;
+    }
+  }
+
+  .affirmation[data-shown] {
+    opacity: 1;
+    transition: none;
+  }
+
+  /* Emptied when the window changes width: go at once, without fading */
+  .affirmation:empty {
+    transition: none;
+  }
+
+  .affirmation::before,
+  .affirmation::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    background: var(--mustard);
+  }
+
+  .affirmation::before {
+    inset: 0;
+    clip-path: polygon(0 9%, 62% 0, 100% 5%, 98% 94%, 45% 100%, 2% 95%);
+  }
+
+  .affirmation::after {
+    top: calc(100% - 0.35rem);
+    left: calc(var(--tail, 50%) - 0.7rem);
+    width: 1.3rem;
+    height: 1.15rem;
+    clip-path: polygon(0 0, 100% 0, 54% 100%);
+  }
+
+  .affirmation[data-below] {
+    transform-origin: var(--tail, 50%) -0.8rem;
+  }
+
+  .affirmation[data-below]::after {
+    top: -0.8rem;
+    clip-path: polygon(54% 0, 100% 100%, 0 100%);
+  }
+
+  .mobile {
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+
+  .r { fill: var(--red); }
+  .b { fill: var(--blue); }
+  .m { fill: var(--mustard); }
+  .c { fill: var(--cream); }
+  .l { fill: var(--lilac); }
+  .k { fill: var(--ink); }
+  .p { fill: var(--paper); }
+
+  .string,
+  .rod,
+  .joint,
+  .ink,
+  .cut,
+  .loop-r,
+  .loop-b {
+    fill: none;
+    stroke: var(--ink);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .string { stroke-width: 1.5; }
+  .rod { stroke-width: 4; }
+  .joint { fill: var(--paper); stroke-width: 3; }
+  .ink { stroke-width: 4.5; }
+  .ink.thin { stroke-width: 2.5; }
+
+  .piece {
+    cursor: pointer;
+  }
+
+  /* Lines cut through to the paper, like lino */
+  .cut { stroke: var(--paper); stroke-width: 3.5; }
+  .loop-r { stroke: var(--red); stroke-width: 13; stroke-linecap: butt; }
+  .loop-b { stroke: var(--blue); stroke-width: 13; stroke-linecap: butt; }
+</style>
+
+<script>
+  import { affirmations, type Piece } from '../data/affirmations';
+
+  // A small pendulum model. Every group wants to hang straight, and tugs on the
+  // group above it and the groups below it, so one nudge spreads and dies away.
+  const svg = document.querySelector<SVGSVGElement>('.mobile');
+  const bubble = document.querySelector<HTMLElement>('.affirmation');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (svg && bubble) {
+    interface Node {
+      el: SVGGElement;
+      parent: Node | null;
+      links: Node[];
+      pull: number;
+      angle: number;
+      speed: number;
+    }
+
+    const nodes: Node[] = [];
+    const byElement = new Map<Element, Node>();
+
+    svg.querySelectorAll<SVGGElement>('.sway').forEach((el, index) => {
+      const above = el.parentElement?.closest('.sway');
+      const parent = (above && byElement.get(above)) || null;
+      const isArm = el.classList.contains('arm');
+      const node: Node = {
+        el,
+        parent,
+        links: [],
+        // Slightly different for each, so the pieces drift out of step
+        pull: (isArm ? 1.5 : 3) + ((index * 7) % 5) / 2,
+        angle: 0,
+        speed: 0,
+      };
+      if (parent) {
+        node.links.push(parent);
+        parent.links.push(node);
+      }
+      nodes.push(node);
+      byElement.set(el, node);
+    });
+
+    // TUG is strong next to `pull`, so that a push on one piece reaches them all
+    const TUG = 60;
+    const DRAG = 0.8;
+    const STEP = 1 / 120;
+    const LIMIT = 0.55; // radians
+
+    let running = false;
+    let last = 0;
+    let owed = 0;
+
+    const advance = () => {
+      const forces = nodes.map((node) => {
+        let force = -node.pull * node.angle - DRAG * node.speed;
+        for (const other of node.links) {
+          force += TUG * (other.angle - node.angle);
+        }
+        return force;
+      });
+      nodes.forEach((node, i) => {
+        node.speed += forces[i] * STEP;
+        node.angle += node.speed * STEP;
+        if (Math.abs(node.angle) > LIMIT) {
+          node.angle = Math.sign(node.angle) * LIMIT;
+          node.speed *= -0.3;
+        }
+      });
+    };
+
+    const draw = () => {
+      for (const { el, angle, parent } of nodes) {
+        const turn = ((angle - (parent?.angle ?? 0)) * 180) / Math.PI;
+        el.setAttribute('transform', `rotate(${turn.toFixed(3)})`);
+      }
+    };
+
+    const frame = (now: number) => {
+      owed += Math.min((now - last) / 1000, 0.05);
+      last = now;
+      while (owed >= STEP) {
+        advance();
+        owed -= STEP;
+      }
+      draw();
+      const moving = nodes.some((n) => Math.abs(n.angle) > 0.0008 || Math.abs(n.speed) > 0.002);
+      if (moving) {
+        requestAnimationFrame(frame);
+      } else {
+        running = false;
+      }
+    };
+
+    const nudge = (node: Node, amount: number) => {
+      if (still) return;
+      node.speed = Math.max(-3.5, Math.min(3.5, node.speed + amount));
+      if (!running) {
+        running = true;
+        last = performance.now();
+        owed = 0;
+        requestAnimationFrame(frame);
+      }
+    };
+
+    // ---- What the pieces say
+
+    const SHOW_FOR = 4500; // ms
+    const EDGE = 12; // px kept clear at the sides of the window
+    const TAIL = 14; // px between the bubble and what it points at
+
+    const turns = new Map<Piece, number>();
+    let hideTimer = 0;
+
+    const nextLine = (piece: Piece) => {
+      const lines = affirmations[piece];
+      const turn = turns.get(piece) ?? Math.floor(Math.random() * lines.length);
+      turns.set(piece, turn + 1);
+      return lines[turn % lines.length];
+    };
+
+    /** Points the bubble at a box: from above, or from below if it would cover Huda's name. */
+    const place = (box: DOMRect) => {
+      const origin = svg.getBoundingClientRect();
+      const { offsetWidth: width, offsetHeight: height } = bubble;
+      const middle = box.left + box.width / 2;
+      const furthest = document.documentElement.clientWidth - width - EDGE;
+      const left = Math.max(EDGE, Math.min(furthest, middle - width / 2));
+      const above = box.top - TAIL - height;
+      const below = above < Math.max(0, origin.top);
+      const tail = Math.max(18, Math.min(width - 18, middle - left));
+      bubble.toggleAttribute('data-below', below);
+      bubble.style.left = `${left - origin.left}px`;
+      bubble.style.top = `${(below ? box.bottom + TAIL : above) - origin.top}px`;
+      bubble.style.setProperty('--tail', `${tail}px`);
+    };
+
+    const speak = (piece: Piece, box: DOMRect) => {
+      bubble.textContent = nextLine(piece);
+      place(box);
+      bubble.dataset.shown = '';
+      if (!still) {
+        bubble.animate([{ opacity: 0, transform: 'scale(0.6) rotate(-5deg)' }, {}], {
+          duration: 220,
+          easing: 'cubic-bezier(0.2, 1.4, 0.4, 1)',
+        });
+      }
+      clearTimeout(hideTimer);
+      hideTimer = window.setTimeout(() => {
+        delete bubble.dataset.shown;
+      }, SHOW_FOR);
+    };
+
+    /** A piece's own drawing, leaving out whatever hangs below it. */
+    const drawingOf = (el: Element) =>
+      (el.querySelector(':scope > g') ?? el).getBoundingClientRect();
+
+    // A bubble left where the old layout was could make a narrower page scroll sideways
+    let windowWidth = window.innerWidth;
+    addEventListener('resize', () => {
+      if (window.innerWidth === windowWidth) return;
+      windowWidth = window.innerWidth;
+      delete bubble.dataset.shown;
+      bubble.textContent = '';
+      bubble.style.left = bubble.style.top = '0';
+    });
+
+    // ---- Nudges and clicks
+
+    const nodeAt = (event: Event) => {
+      const el = (event.target as Element).closest('.sway');
+      return el ? byElement.get(el) : undefined;
+    };
+
+    // Brushing past a piece pushes it the way the pointer is going
+    svg.addEventListener('pointermove', (event) => {
+      const node = nodeAt(event);
+      if (node && event.pointerType === 'mouse') nudge(node, -event.movementX * 0.03);
+    });
+
+    // Pressing a piece pushes it away from the side that was pressed. The piece is
+    // remembered, because it may have swung out from under the pointer by the click.
+    let pressed: Element | null = null;
+    svg.addEventListener('pointerdown', (event) => {
+      const node = nodeAt(event);
+      pressed = node ? (event.target as Element) : null;
+      if (!node) return;
+      const box = node.el.getBoundingClientRect();
+      nudge(node, event.clientX < box.left + box.width / 2 ? -3 : 3);
+    });
+
+    // Only a finished click or tap makes it speak, so scrolling past on a phone doesn't
+    svg.addEventListener('click', (event) => {
+      if (!pressed) return;
+      const pieceEl = pressed.closest<SVGGElement>('.piece');
+      pressed = null;
+      speak(
+        (pieceEl?.dataset.piece ?? 'rest') as Piece,
+        pieceEl ? drawingOf(pieceEl) : new DOMRect(event.clientX, event.clientY),
+      );
+    });
+
+    // The same thing for people who use a keyboard or a screen reader
+    const pieces = nodes.filter((node) => node.el.dataset.piece);
+    let previous: Node | undefined;
+    document.querySelector('[data-nudge]')?.addEventListener('click', () => {
+      const others = pieces.filter((node) => node !== previous);
+      const node = others[Math.floor(Math.random() * others.length)];
+      previous = node;
+      nudge(node, Math.random() < 0.5 ? -3 : 3);
+      speak(node.el.dataset.piece as Piece, drawingOf(node.el));
+    });
+
+    // One gentle breeze on arrival
+    nodes.forEach((node, i) => nudge(node, i % 2 ? -0.35 : 0.3));
+    document.documentElement.dataset.mobileReady = '';
+  }
+</script>

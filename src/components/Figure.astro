@@ -1,0 +1,46 @@
+---
+// An image with its caption. By default the image sits on the reading column
+// and the caption in the margin; `wide` spans both, with the caption below.
+// Astro resizes and compresses the file, so put originals in src/assets/projects/.
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+
+interface Props {
+  src: ImageMetadata;
+  alt: string;
+  wide?: boolean;
+  /** For diagrams on a white background: lets the paper colour show through. */
+  onPaper?: boolean;
+  /** Adds a link to the full-size image, for figures with small text. */
+  enlarge?: boolean;
+}
+
+const { src, alt, wide = false, onPaper = false, enlarge = false } = Astro.props;
+const widths = [480, 800, 1120, 1600].filter((width) => width < src.width).concat(src.width);
+const sizes = wide
+  ? '(max-width: 52rem) calc(100vw - 2.5rem), 49rem'
+  : '(max-width: 52rem) calc(100vw - 2.5rem), 35rem';
+const imageClass = onPaper ? 'on-paper' : undefined;
+---
+
+{
+  wide ? (
+    <figure class="figure-wide figure">
+      <Image {src} {alt} {widths} {sizes} class={imageClass} />
+      <figcaption class="note">
+        <slot />
+        {enlarge && <a href={src.src}>View full size</a>}
+      </figcaption>
+    </figure>
+  ) : (
+    <figure class="figure grid">
+      <figcaption class="margin note">
+        <slot />
+        {enlarge && <a href={src.src}>View full size</a>}
+      </figcaption>
+      <div class="text">
+        <Image {src} {alt} {widths} {sizes} class={imageClass} />
+      </div>
+    </figure>
+  )
+}

@@ -15,3 +15,6 @@ dist/
 
 # Local tooling
 .claude/launch.json
+
+# Source material for project pages (kept local; never published)
+projects to add/

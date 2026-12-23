@@ -1,0 +1,44 @@
+---
+// Two or three images side by side under one caption. Give each the same shape.
+// `title` and `text` sit under an image when it needs its own label.
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+
+interface Item {
+  src: ImageMetadata;
+  alt: string;
+  title?: string;
+  text?: string;
+}
+interface Props {
+  items: Item[];
+}
+
+const { items } = Astro.props;
+const labelled = items.some((item) => item.title);
+const column = Math.round(49 / items.length);
+---
+
+<figure class="figure figure-wide">
+  <div class:list={['figure-row', { labelled }]} style={`--columns: ${items.length}`}>
+    {
+      items.map((item) => (
+        <div class="figure-cell">
+          <Image
+            src={item.src}
+            alt={item.alt}
+            widths={[320, 560, 840, item.src.width].filter((w) => w <= item.src.width)}
+            sizes={`(max-width: 52rem) calc(100vw - 2.5rem), ${column}rem`}
+          />
+          {item.title && (
+            <div class="figure-label">
+              <p class="figure-title">{item.title}</p>
+              {item.text && <p>{item.text}</p>}
+            </div>
+          )}
+        </div>
+      ))
+    }
+  </div>
+  <figcaption class="note"><slot /></figcaption>
+</figure>
