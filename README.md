@@ -1,6 +1,6 @@
 # Huda Hasan: portfolio
 
-The personal academic and professional site of Huda Hasan. It's a static site built with [Astro](https://astro.build), and it's meant to be hosted free on Cloudflare Pages. See [DEPLOYMENT.md](DEPLOYMENT.md) for the domain and hosting plan.
+The personal academic and professional site of Huda Hasan. It's a static site built with [Astro](https://astro.build), and it's published free on GitHub Pages at https://hudah19.github.io. Every push to `main` updates the live site. See [DEPLOYMENT.md](DEPLOYMENT.md) for how that works, and for adding a domain later.
 
 ## Why Astro
 
@@ -19,33 +19,47 @@ npm run dev
 
 Then open http://localhost:4321. Pages reload as you edit.
 
-While `npm run dev` is running, dashed green boxes mark content still to be written. They never appear on the published site.
+While `npm run dev` is running, dashed blue boxes mark notes and content still to be written. They never appear on the published site.
 
 ## Where to edit content
 
 | What | File |
 |---|---|
 | Name, email, LinkedIn, Google Scholar, GitHub | `src/data/site.ts` |
-| Jobs, research assistantship, education, publications, talks | `src/data/experience.ts` |
-| Volunteer work | `src/data/volunteer.ts` |
-| Project list | `src/data/projects.ts` |
-| The MRP case study | `src/pages/projects/community-investment-cooperatives.astro` |
+| Menu labels and order | `src/data/site.ts` |
+| Jobs, research assistantship and education; kept for later, as no page shows them at the moment | `src/data/experience.ts` |
+| What the mobile on Home says when clicked | `src/data/affirmations.ts` |
+| Publications and talks (Perspectives) | `src/data/perspectives.ts` |
+| Volunteering and other side quests | `src/data/side-quests.ts` |
+| Selected projects (Work) | `src/data/projects.ts` |
+| Project pages (Work) | one file each in `src/pages/work/` |
+| Research pages (Perspectives) | one file each in `src/pages/perspectives/` |
+| Images for both | `src/assets/projects/` |
 | Home, About, Contact wording | `src/pages/index.astro`, `about.astro`, `contact.astro` |
 
 Search for `TODO` to find what still needs filling in.
+
+## Add a project
+
+1. Add an entry to `src/data/projects.ts` with a one-sentence `summary`, a 4:3 `image` and a `plate` (the colour behind it). Leave out `slug` if it doesn't need its own page.
+2. For a page, copy one of the files in `src/pages/work/` and name it after the `slug`.
+3. Put images in `src/assets/projects/` and place them with `Figure` (one image) or `FigureRow` (two or three side by side). Give each an `alt` description.
+
+Keep source files (reports, decks) in `projects to add/`. Git ignores that folder, so they never reach the public repository.
 
 ## Structure
 
 ```
 src/
-  components/   Entry (margin note + text), PageHead, SectionTitle, DevNote
+  assets/       images; Astro resizes and compresses them on build
+  components/   Entry (margin note + text), ProjectEntry, HangingMobile, Figure, FigureRow, PageHead, SectionTitle, DevNote
   data/         content as plain TypeScript lists
   layouts/      Base.astro: <head>, header, footer
-  pages/        one file per page; projects/ holds case studies
+  pages/        one file per page; work/ and perspectives/ hold the project and research pages
   styles/       global.css: design tokens and all styles
-public/         files served as-is (favicon, images)
+public/         files served as-is (favicon)
 ```
 
 ## Design
 
-The site is set like an academic monograph: a narrow margin column for dates, places and notes beside a single reading column. The background is limestone and the text charcoal, with one verdigris accent for links and focus. Headings and body text are set in Newsreader, and metadata in Schibsted Grotesk. The tokens are at the top of `src/styles/global.css`.
+The site is set like an academic monograph: a narrow margin column for dates, places and notes beside a single reading column. The background is limestone and the text charcoal, with blue as the accent for links, focus and diagrams. Red, mustard, cream and lilac appear only in pictures. The mobile on Home is drawn in `src/components/HangingMobile.astro`, which also holds the small script that makes it sway and speak; for visitors who ask their device for reduced motion it stays still, but still speaks. Headings are set in Playfair Display, and everything else in Montserrat. The tokens are at the top of `src/styles/global.css`.

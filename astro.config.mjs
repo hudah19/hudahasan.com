@@ -3,7 +3,7 @@ import { defineConfig } from 'astro/config';
 
 // https://astro.build/config
 export default defineConfig({
-  // Set this to your domain once it is registered, e.g. 'https://hudahasan.com'.
-  // Astro uses it for canonical URLs and social previews.
-  // site: 'https://hudahasan.com',
+  // The site's address, used for canonical URLs and social previews.
+  // If you connect a domain later, change it here, e.g. 'https://hudahasan.com'.
+  site: 'https://hudah19.github.io',
 });

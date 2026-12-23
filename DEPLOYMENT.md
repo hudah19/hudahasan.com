@@ -1,8 +1,20 @@
-# Domain and hosting
+# Publishing, domain and hosting
+
+## How the site is published now
+
+The site is on **GitHub Pages**, free, at https://hudah19.github.io.
+
+- The repository has to be public and named `hudah19.github.io`. That name is what gives the site its short address.
+- In the repository, **Settings > Pages > Source** is set to **GitHub Actions**.
+- `.github/workflows/deploy.yml` builds and publishes the site every time `main` is pushed. The **Actions** tab shows whether it worked.
+
+To use your own domain later, follow GitHub's guide to [custom domains](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site), then change `site` in `astro.config.mjs`.
+
+The rest of this page is the earlier research on domains and hosts. It recommended Cloudflare, which is still a good choice if you buy a domain there.
 
 Prices were checked on 21 December 2026 on each registrar's or host's own pricing page, using Firecrawl. All prices are in US dollars, per year, before tax. Registrars change prices, so check again before you buy.
 
-## Recommendation
+## Earlier recommendation
 
 | | Choice | Cost |
 |---|---|---|
