@@ -516,7 +516,7 @@ main {
   content: '';
   position: absolute;
   inset: 1.1rem -1.1rem -1.1rem 1.1rem;
-  background: var(--mustard);
+  background: var(--blue);
   clip-path: polygon(2% 3%, 100% 0, 97% 100%, 0 96%);
 }
 
