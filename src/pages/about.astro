@@ -1,28 +1,41 @@
 ---
+import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import SectionTitle from '../components/SectionTitle.astro';
+import portrait from '../assets/about/huda-hasan.webp';
 import { skillGroups } from '../data/skills';
 ---
 
 <Base title="About">
   <PageHead title="About" />
 
-  <div class="text large">
-    <p>
-      Hi, I’m Huda, a researcher and design thinker with a passion for innovation. Always
-      on the lookout for new possibilities, I like to challenge the status quo and reimagine
-      realities creatively. I enjoy exploring knotty problems, and diving deep into complexity and
-      uncertainty. I use my skills in various strategic, analytical and research tools to do so.
-      Above all, I value working with others and learning from those around me to make myself (and,
-      hopefully, the world) better every day.
-    </p>
-    <p>
-      I am relentlessly curious about exploring different facets of culture – whether that’s my
-      own, an organisation’s or a city’s. I have had the chance to work on really cool projects,
-      with some really cool folks, and I’m always on the hunt for more. Please feel free to reach
-      out to me via my <a href="/contact/">contact information</a>!
-    </p>
+  <div class="intro">
+    <div class="portrait">
+      <Image
+        src={portrait}
+        alt="Huda Hasan, smiling, in front of a brick building with a tree beside it."
+        widths={[320, 480, 640, 800]}
+        sizes="(min-width: 54rem) 17rem, 15rem"
+        loading="eager"
+      />
+    </div>
+    <div class="text large">
+      <p>
+        Hi, I’m Huda, a researcher and design thinker with a passion for innovation. Always
+        on the lookout for new possibilities, I like to challenge the status quo and reimagine
+        realities creatively. I enjoy exploring knotty problems, and diving deep into complexity and
+        uncertainty. I use my skills in various strategic, analytical and research tools to do so.
+        Above all, I value working with others and learning from those around me to make myself (and,
+        hopefully, the world) better every day.
+      </p>
+      <p>
+        I am relentlessly curious about exploring different facets of culture – whether that’s my
+        own, an organisation’s or a city’s. I have had the chance to work on really cool projects,
+        with some really cool folks, and I’m always on the hunt for more. Please feel free to reach
+        out to me via my <a href="/contact/">contact information</a>!
+      </p>
+    </div>
   </div>
 
   <section class="section" aria-labelledby="skills">
