@@ -36,6 +36,7 @@ While `npm run dev` is running, dashed blue boxes mark notes and content still t
 | Research pages (Perspectives) | one file each in `src/pages/perspectives/` |
 | Images for both | `src/assets/projects/` |
 | Certificates and badges (Side quests) | `src/assets/side-quests/` |
+| Skills on About | `src/data/skills.ts` |
 | Home, About, Contact wording | `src/pages/index.astro`, `about.astro`, `contact.astro` |
 
 Search for `TODO` to find what still needs filling in.

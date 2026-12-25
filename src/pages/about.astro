@@ -1,6 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
+import SectionTitle from '../components/SectionTitle.astro';
+import { skillGroups } from '../data/skills';
 ---
 
 <Base title="About">
@@ -10,8 +12,10 @@ import PageHead from '../components/PageHead.astro';
     <p>
       Hi, I’m Huda, a researcher and design thinker with a passion for innovation. Always
       on the lookout for new possibilities, I like to challenge the status quo and reimagine
-      realities creatively. My preference is to do it with others, although I often find myself
-      doing it on my own too.
+      realities creatively. I enjoy exploring knotty problems, and diving deep into complexity and
+      uncertainty. I use my skills in various strategic, analytical and research tools to do so.
+      Above all, I value working with others and learning from those around me to make myself (and,
+      hopefully, the world) better every day.
     </p>
     <p>
       I am relentlessly curious about exploring different facets of culture – whether that’s my
@@ -20,4 +24,22 @@ import PageHead from '../components/PageHead.astro';
       out to me via my <a href="/contact/">contact information</a>!
     </p>
   </div>
+
+  <section class="section" aria-labelledby="skills">
+    <SectionTitle id="skills">Skills</SectionTitle>
+    <div class="skills">
+      {
+        skillGroups.map(({ title, skills }) => (
+          <div>
+            <h3>{title}</h3>
+            <ul>
+              {skills.map((skill) => (
+                <li>{skill}</li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+  </section>
 </Base>
