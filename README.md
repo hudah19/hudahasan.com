@@ -1,6 +1,6 @@
 # Huda Hasan: portfolio
 
-The personal academic and professional site of Huda Hasan. It's a static site built with [Astro](https://astro.build), and it's published free on GitHub Pages at https://hudah19.github.io. Every push to `main` updates the live site. See [DEPLOYMENT.md](DEPLOYMENT.md) for how that works, and for adding a domain later.
+The personal academic and professional site of Huda Hasan. It's a static site built with [Astro](https://astro.build), and it's published free on GitHub Pages at https://hudahasan.com. Every push to `main` updates the live site. See [DEPLOYMENT.md](DEPLOYMENT.md) for how that works.
 
 ## Why Astro
 
@@ -41,7 +41,7 @@ Search for `TODO` to find what still needs filling in.
 
 ## Add a project
 
-1. Add an entry to `src/data/projects.ts` with a one-sentence `summary`, a 4:3 `image` and a `plate` (the colour behind it). Leave out `slug` if it doesn't need its own page.
+1. Add an entry to `src/data/projects.ts` with a one-sentence `summary`, a 4:3 `image` and a `plate` (the colour behind it). Its `slug` is the name of its page's file.
 2. For a page, copy one of the files in `src/pages/work/` and name it after the `slug`.
 3. Put images in `src/assets/projects/` and place them with `Figure` (one image) or `FigureRow` (two or three side by side). Give each an `alt` description.
 
@@ -52,7 +52,7 @@ Keep source files (reports, decks) in `projects to add/`. Git ignores that folde
 ```
 src/
   assets/       images; Astro resizes and compresses them on build
-  components/   Entry (margin note + text), ProjectEntry, HangingMobile, Figure, FigureRow, PageHead, SectionTitle, DevNote
+  components/   Logo, HangingMobile, PageHead, SectionTitle, Entry, ProjectEntry, ProjectHero, Figure, FigureRow, NextPage, NextProject, DevNote
   data/         content as plain TypeScript lists
   layouts/      Base.astro: <head>, header, footer
   pages/        one file per page; work/ and perspectives/ hold the project and research pages
@@ -62,4 +62,6 @@ public/         files served as-is (favicon)
 
 ## Design
 
-The site is set like an academic monograph: a narrow margin column for dates, places and notes beside a single reading column. The background is limestone and the text charcoal, with blue as the accent for links, focus and diagrams. Red, mustard, cream and lilac appear only in pictures. The mobile on Home is drawn in `src/components/HangingMobile.astro`, which also holds the small script that makes it sway and speak; for visitors who ask their device for reduced motion it stays still, but still speaks. Headings are set in Playfair Display, and everything else in Montserrat. The tokens are at the top of `src/styles/global.css`.
+Every page is one centred column on white. Headings, notes, captions and short lines are centred; paragraphs keep a straight left edge inside the column, so they stay easy to read. Text is charcoal, with blue as the accent for links and focus. Red, mustard, cream and lilac appear only in pictures and diagrams. The mobile on Home is drawn in `src/components/HangingMobile.astro`, which also holds the small script that makes it sway and speak; for visitors who ask their device for reduced motion it stays still, but still speaks. Headings are set in Playfair Display, and everything else in Montserrat. The tokens are at the top of `src/styles/global.css`.
+
+When someone shares a link, the preview picture comes from `public/og/` (1200 × 630 PNG files). A page chooses one with `image="name"` on `Base`; without it, the Home picture is used. If you change a project's title or picture, its preview needs a new file.

@@ -1,0 +1,17 @@
+---
+// The foot of a project or research page: the next one along, and the way back to them all.
+interface Props {
+  label: string;
+  title: string;
+  href: string;
+  all: { label: string; href: string };
+}
+
+const { label, title, href, all } = Astro.props;
+---
+
+<nav class="next" aria-label="More to read">
+  <p class="note">{label}</p>
+  <p class="entry-title"><a href={href}>{title}</a></p>
+  <a class="all" href={all.href}>{all.label}</a>
+</nav>

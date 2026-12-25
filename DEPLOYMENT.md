@@ -2,15 +2,16 @@
 
 ## How the site is published now
 
-The site is on **GitHub Pages**, free, at https://hudah19.github.io.
+The site is on **GitHub Pages**, free, at https://hudahasan.com.
 
-- The repository has to be public and named `hudah19.github.io`. That name is what gives the site its short address.
+- The repository, `hudah19/hudahasan.com`, has to stay public.
+- The domain is registered at Porkbun, whose DNS records point to GitHub. It's connected in the repository under **Settings > Pages > Custom domain**.
 - In the repository, **Settings > Pages > Source** is set to **GitHub Actions**.
 - `.github/workflows/deploy.yml` builds and publishes the site every time `main` is pushed. The **Actions** tab shows whether it worked.
 
-To use your own domain later, follow GitHub's guide to [custom domains](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site), then change `site` in `astro.config.mjs`.
+If the domain ever changes, follow GitHub's guide to [custom domains](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site), then change `site` in `astro.config.mjs`.
 
-The rest of this page is the earlier research on domains and hosts. It recommended Cloudflare, which is still a good choice if you buy a domain there.
+The rest of this page is the earlier research on domains and hosts. It recommended Cloudflare, but the site doesn't use it.
 
 Prices were checked on 21 December 2026 on each registrar's or host's own pricing page, using Firecrawl. All prices are in US dollars, per year, before tax. Registrars change prices, so check again before you buy.
 

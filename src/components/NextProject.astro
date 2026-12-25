@@ -1,0 +1,19 @@
+---
+// Links to the project after this one, in the order they appear on Work.
+import NextPage from './NextPage.astro';
+import { projects } from '../data/projects';
+
+interface Props {
+  slug: string;
+}
+
+const index = projects.findIndex((item) => item.slug === Astro.props.slug);
+const next = projects[(index + 1) % projects.length];
+---
+
+<NextPage
+  label="Next project"
+  title={next.title}
+  href={`/work/${next.slug}/`}
+  all={{ label: 'All work', href: '/work/' }}
+/>

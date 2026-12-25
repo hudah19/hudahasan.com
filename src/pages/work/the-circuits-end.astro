@@ -1,39 +1,48 @@
 ---
 import Base from '../../layouts/Base.astro';
 import FigureRow from '../../components/FigureRow.astro';
+import NextProject from '../../components/NextProject.astro';
 import PageHead from '../../components/PageHead.astro';
-import badge from '../../assets/projects/badge.jpg';
+import ProjectHero from '../../components/ProjectHero.astro';
+import badges from '../../assets/projects/badges.png';
 import ceremony from '../../assets/projects/ceremony.jpg';
-import newsreel from '../../assets/projects/newsreel.jpg';
+import newsreel from '../../assets/projects/newsreel.png';
 import refreshments from '../../assets/projects/refreshments.jpg';
 import roomSketch from '../../assets/projects/room-sketch.jpg';
+
+const slug = 'the-circuits-end';
 ---
 
 <Base
   title="The Circuit’s End"
   description="An immersive foresight event about assistive technology and the circular economy, staged as a robot’s funeral in 2044. By Huda Hasan and team at OCAD University."
+  image="circuit"
 >
   <PageHead
     title="The Circuit’s End"
     subtitle="A funeral for a robot, set in 2044"
-    note={['Foresight studio, April 2024', 'OCAD University']}
+    note={['Foresight studio', 'OCAD University', 'April 2024']}
   />
 
-  <div class="grid">
-    <div class="text prose">
-      <p>
-        What happens when a companion robot reaches the end of its life, and to the person who relied on
-        it? We imagined four versions of Canada in 2044, then held a funeral there for A.L.I.C.E., who
-        had spent twenty years with a man named Alex.
-      </p>
-    </div>
+  <ProjectHero {slug} />
+
+  <div class="text">
+    <p>
+      What happens when a companion robot reaches the end of its life? And what happens to the person who
+      relied on it? We imagined four versions of Canada in 2044, then held a funeral in one of them. It
+      was for A.L.I.C.E., a robot who had spent twenty years with a man named Alex.
+    </p>
+    <p>
+      We wanted guests to feel it as well as see it. We pulled down the blinds, laid a mannequin under a
+      white cloth, and filled the room with herbal scents and quiet music.
+    </p>
   </div>
 
   <FigureRow
     items={[
       {
         src: roomSketch,
-        alt: 'Whiteboard sketch of a room plan, with closed blinds along the windows, open space for seating, and a table for flowers and A.L.I.C.E.’s body beside a television.',
+        alt: 'Hand-drawn room plan, with closed blinds along the windows, open space for seating, and a table for flowers and A.L.I.C.E.’s body beside a television.',
       },
       {
         src: ceremony,
@@ -41,39 +50,40 @@ import roomSketch from '../../assets/projects/room-sketch.jpg';
       },
     ]}
   >
-    The plan, and the ceremony.
+    Our plan for the room, and the ceremony itself.
   </FigureRow>
 
-  <div class="grid">
-    <div class="text prose">
-      <p>
-        Guests were scanned at the door, and anyone badged as a robot got a buzz and a closer look. Inside,
-        Alex shared his memories on video, and A.L.I.C.E.’s makers asked everyone to retire their robots
-        responsibly.
-      </p>
-    </div>
+  <div class="text">
+    <p>
+      While guests waited outside, a television played the news from 2044. At the door we scanned their
+      name badges: a ding for people, a buzz and a closer look for robots. Inside, Alex shared his memories on video, and
+      the company that made A.L.I.C.E. asked everyone to retire their robots responsibly.
+    </p>
   </div>
 
   <FigureRow
     items={[
-      { src: newsreel, alt: 'A news title card over the Toronto skyline: Today in Toronto, 04/03/2044.' },
       {
-        src: badge,
-        alt: 'An event badge for Dr. Nexus: The Circuit’s End, in honour of A.L.I.C.E., April 3rd, 2044, Nexus Intelligence.',
+        src: newsreel,
+        alt: 'Illustration of a live news broadcast over the Toronto skyline: Today in Toronto, April 3, 2044.',
       },
-      { src: refreshments, alt: 'Hands filling paper cups with snacks on foil trays.' },
+      {
+        src: badges,
+        alt: 'Illustration of four name badges on lanyards: policy maker, non-profit, active citizen and robot.',
+      },
+      { src: refreshments, alt: 'A hand filling paper cups with snacks on foil trays.' },
     ]}
   >
-    The newsreel, a name badge and the refreshments.
+    The news and the badges, redrawn, and the real refreshments.
   </FigureRow>
 
-  <div class="grid">
-    <div class="text prose">
-      <p>
-        Afterwards, people talked about who could afford a robot like A.L.I.C.E., and what twenty years of
-        steady care would mean. The mood was hopeful. The question we left open was where the machines
-        should end up.
-      </p>
-    </div>
+  <div class="text">
+    <p>
+      Afterwards, people talked about who could afford a robot like A.L.I.C.E., and what twenty years of
+      steady care would mean to someone. The mood was hopeful. We left one question open: where should the
+      machines end up?
+    </p>
   </div>
+
+  <NextProject {slug} />
 </Base>

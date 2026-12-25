@@ -14,7 +14,7 @@ import { publications, talks } from '../../data/perspectives';
     <div class="entries">
       {
         publications.map((item) => (
-          <Entry note={[item.year]}>
+          <Entry note={item.year}>
             <h3 class="entry-title">
               {item.url ? <a href={item.url}>{item.title}</a> : item.title}
             </h3>
@@ -36,11 +36,12 @@ import { publications, talks } from '../../data/perspectives';
     <div class="entries">
       {
         talks.map((item) => (
-          <Entry note={[item.year]}>
+          <Entry note={item.year}>
             <h3 class="entry-title">
               {item.url ? <a href={item.url}>{item.title}</a> : item.title}
             </h3>
             <p class="entry-meta">{item.event}</p>
+            {item.outcome && <p class="entry-body">{item.outcome}</p>}
           </Entry>
         ))
       }

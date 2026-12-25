@@ -2,11 +2,11 @@
 import Base from '../../layouts/Base.astro';
 import Figure from '../../components/Figure.astro';
 import FigureRow from '../../components/FigureRow.astro';
+import NextPage from '../../components/NextPage.astro';
 import PageHead from '../../components/PageHead.astro';
 import decline from '../../assets/projects/scenario-decline.jpg';
 import empowered from '../../assets/projects/scenario-empowered.jpg';
 import localism from '../../assets/projects/scenario-localism.jpg';
-import trendCards from '../../assets/projects/trend-cards.jpg';
 import trendMap from '../../assets/projects/trend-map.jpg';
 
 const scenarios = [
@@ -33,65 +33,71 @@ const scenarios = [
 
 <Base
   title="AI-informed foresight for city building"
-  description="Trend analysis, stakeholder sessions and scenarios for the YZD redevelopment, by Huda Hasan and colleagues at OCAD University’s Visual Analytics Lab."
+  description="A talk by Huda Hasan to 80+ e-planning researchers on using AI, workshops and strategic foresight to plan YZD, a new community in Toronto."
 >
   <PageHead
     title="AI-informed foresight for city building"
-    subtitle="Trends, workshops and scenarios for the YZD redevelopment"
-    note={['Research, 2024–2025', 'Visual Analytics Lab', 'OCAD University']}
+    subtitle="Applying AI-informed strategic foresight to improve urban e-planning"
+    note={['9th Conference on Urban e-Planning', 'online', 'May 2025']}
   />
 
-  <div class="grid">
-    <div class="text prose">
-      <p>
-        YZD is a new community planned on former airport lands in Toronto. We used AI to sift a large body
-        of research for the trends that could shape it. AI is fast, but it can amplify bias and rarely
-        shows its reasoning, so we treated what it found as a draft.
-      </p>
-    </div>
+  <div class="text">
+    <p>
+      Can AI help plan a city? I presented our answer to <span class="whole">80+ e-planning</span> researchers: yes, as long as
+      people check its work. To show how, I took them through a real project, the redevelopment of former
+      airport lands in Toronto known as YZD.
+    </p>
+
+    <h2>What I presented</h2>
+    <p>
+      I started with the research. We had used AI to summarise documents, find more sources, and spot
+      trends and the gaps between them. It was fast. It could also amplify bias, favour numbers over
+      people’s experience, and hide its reasoning. So we treated what it found as a draft.
+    </p>
   </div>
 
   <Figure
     src={trendMap}
     alt="A seven-sided map divided into social, environmental, political, cultural, values, economic and technological sectors. More than eighty coloured notes, each naming a trend or a strategy, are placed across its rings."
-    onPaper
     enlarge
   >
     More than eighty trends and strategies, sorted into seven kinds of change.
   </Figure>
 
-  <div class="grid">
-    <div class="text prose">
-      <p>
-        Then we took twelve trends to eight of the developer’s leaders and staff, over two stakeholder
-        discovery sessions. In small groups, they told us what was missing, what was wrong and which
-        strategies would work, adding local detail the AI had overlooked.
-      </p>
-    </div>
-  </div>
-
-  <Figure
-    src={trendCards}
-    alt="Three trend cards titled Local Health and Resilient Communities; Shared Space, Shared Stories; and Capacity Check on Community Hubs. Each has an illustration, a short description and a list of strategies."
-    wide
-    onPaper
-    enlarge
-  >
-    Three of the twelve workshop cards.
-  </Figure>
-
-  <div class="grid">
-    <div class="text prose">
-      <p>The most relevant trends fed into scenarios for the site. These are three of them.</p>
-    </div>
+  <div class="text">
+    <p>
+      Next I showed how we tested that draft with people. The developer’s leaders and staff worked through
+      twelve trend cards and told us what the AI had overlooked. <a
+        href="/work/foresight-workshop-for-yzd/">Read about the workshop</a
+      >.
+    </p>
+    <p>The most relevant trends became scenarios for the site, and I shared three of them.</p>
   </div>
 
   <FigureRow items={scenarios}>Scenario images generated with Adobe Firefly.</FigureRow>
 
-  <div class="grid after-text">
-    <p class="text credits">
-      Part of a larger project with teams from OCAD University, the University of Toronto and Esri Canada.
-      Presented at the 9th Conference on Urban e-Planning, May 2025.
+  <div class="text">
+    <p>
+      I closed with two points. Residents should be involved at every stage of research, which takes more
+      than a survey. And cities need clear, inclusive rules for how AI is used in planning.
     </p>
+
+    <h2>The Q&A, and what came next</h2>
+    <p>
+      We ended with a discussion and Q&A. I had the full trend map, the scenario cards and the workshop
+      materials ready, so I could answer questions by showing the work itself.
+    </p>
+    <p>Afterwards, I was invited to submit an abstract.</p>
   </div>
+
+  <p class="credits">
+    Part of a larger project with teams from OCAD University, the University of Toronto and Esri Canada.
+  </p>
+
+  <NextPage
+    label="Next"
+    title="Community Investment Cooperatives"
+    href="/perspectives/community-investment-cooperatives/"
+    all={{ label: 'All perspectives', href: '/perspectives/' }}
+  />
 </Base>

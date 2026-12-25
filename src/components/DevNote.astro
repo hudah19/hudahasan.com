@@ -6,10 +6,8 @@ const show = import.meta.env.DEV;
 
 {
   show && (
-    <div class="grid">
-      <p class="text dev-note">
-        <slot />
-      </p>
-    </div>
+    <p class="text dev-note">
+      <slot />
+    </p>
   )
 }

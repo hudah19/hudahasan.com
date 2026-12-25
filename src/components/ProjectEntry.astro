@@ -1,45 +1,28 @@
 ---
 // One project in the gallery: a large picture with its title and a short text underneath.
-import { Image } from 'astro:assets';
 import type { Project } from '../data/projects';
 
 interface Props {
   project: Project;
-  /** Heading level, so the page outline stays in order. */
-  as?: 'h2' | 'h3';
 }
 
-const { project, as: Heading = 'h2' } = Astro.props;
+const { project } = Astro.props;
 const { image } = project;
-const href = project.slug && `/work/${project.slug}/`;
-// The image repeats the title's link, so it is hidden from keyboards and screen readers.
-const Frame = href ? 'a' : 'div';
-const frameLink = href ? { href, tabindex: -1 } : {};
+const href = `/work/${project.slug}/`;
 ---
 
 <li class="project">
-  <Frame
+  {/* The picture repeats the title's link, so it is hidden from keyboards and screen readers */}
+  <a
     class="project-image"
     style={`--plate: var(--${project.plate})`}
+    href={href}
+    tabindex="-1"
     aria-hidden="true"
-    {...frameLink}
   >
-    {
-      image.format === 'svg' ? (
-        <img src={image.src} width={image.width} height={image.height} alt="" />
-      ) : (
-        <Image
-          class="photo"
-          src={image}
-          alt=""
-          widths={[480, 840]}
-          sizes="(max-width: 34rem) calc(100vw - 2.5rem), (max-width: 66rem) 45vw, 29rem"
-        />
-      )
-    }
-  </Frame>
-  <Heading class="entry-title">{href ? <a href={href}>{project.title}</a> : project.title}</Heading>
+    <img src={image.src} width={image.width} height={image.height} alt="" />
+  </a>
+  <h3 class="entry-title"><a href={href}>{project.title}</a></h3>
   <p class="entry-meta">{project.kind}, {project.year}</p>
   <p class="entry-body">{project.summary}</p>
-  {project.more && <p class="entry-body">{project.more}</p>}
 </li>

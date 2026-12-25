@@ -1,0 +1,15 @@
+---
+// The project's picture from the gallery on Work, across the top of its own page.
+import { projects } from '../data/projects';
+
+interface Props {
+  slug: string;
+}
+
+const project = projects.find((item) => item.slug === Astro.props.slug)!;
+const { image, plate } = project;
+---
+
+<div class="project-hero" style={`--plate: var(--${plate})`} aria-hidden="true">
+  <img src={image.src} width={image.width} height={image.height} alt="" />
+</div>

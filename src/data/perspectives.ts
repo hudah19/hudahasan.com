@@ -37,6 +37,8 @@ export interface Talk {
   title: string;
   event: string;
   year: string;
+  /** How it went: the audience, or what came of it. */
+  outcome?: string;
   url?: string;
 }
 
@@ -45,12 +47,14 @@ export const talks: Talk[] = [
   {
     title: 'Digital Public Infrastructure for Private-Public Urban Governance Models',
     event: '10th International Conference on Urban e-Planning, Lisbon (online), 8–10 April 2026',
+    outcome: 'Invited to submit an abstract afterwards.',
     year: '2026',
     url: '/perspectives/governing-shared-urban-space/',
   },
   {
     title: 'Applying AI-Informed Strategic Foresight to Improve Urban e-Planning',
     event: '9th Conference on Urban e-Planning, Lisbon (online), 5–7 May 2025',
+    outcome: 'Presented to 80+ e-planning researchers. Invited to submit an abstract afterwards.',
     year: '2025',
     url: '/perspectives/ai-informed-foresight/',
   },

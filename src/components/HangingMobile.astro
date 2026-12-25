@@ -401,6 +401,8 @@
     // TUG is strong next to `pull`, so that a push on one piece reaches them all
     const TUG = 60;
     const DRAG = 0.8;
+    const ARRIVAL_DRAG = 1.9; // stops the opening breeze within five seconds
+    let drag = ARRIVAL_DRAG;
     const STEP = 1 / 120;
     const LIMIT = 0.55; // radians
 
@@ -410,7 +412,7 @@
 
     const advance = () => {
       const forces = nodes.map((node) => {
-        let force = -node.pull * node.angle - DRAG * node.speed;
+        let force = -node.pull * node.angle - drag * node.speed;
         for (const other of node.links) {
           force += TUG * (other.angle - node.angle);
         }
@@ -441,7 +443,7 @@
         owed -= STEP;
       }
       draw();
-      const moving = nodes.some((n) => Math.abs(n.angle) > 0.0008 || Math.abs(n.speed) > 0.002);
+      const moving = nodes.some((n) => Math.abs(n.angle) > 0.002 || Math.abs(n.speed) > 0.005);
       if (moving) {
         requestAnimationFrame(frame);
       } else {
@@ -476,19 +478,39 @@
       return lines[turn % lines.length];
     };
 
-    /** Points the bubble at a box: from above, or from below if it would cover Huda's name. */
-    const place = (box: DOMRect) => {
+    /** Where the bubble goes: above the box, or below it if it would cover Huda's name. */
+    const spotFor = (box: DOMRect) => {
       const origin = svg.getBoundingClientRect();
-      const { offsetWidth: width, offsetHeight: height } = bubble;
+      const { offsetHeight: height } = bubble;
+      const above = box.top - TAIL - height;
+      const below = above < Math.max(0, origin.top);
+      const top = below ? box.bottom + TAIL : above;
+      return { origin, below, top, bottom: top + height };
+    };
+
+    /** How far the page must scroll for the bubble, and what it points at, to be in view. */
+    const outOfView = (box: DOMRect) => {
+      const spot = spotFor(box);
+      const top = Math.min(spot.top, box.top) - EDGE;
+      const bottom = Math.max(spot.bottom, box.bottom) + EDGE;
+      if (top < 0) return top;
+      // On a very short screen, the bubble matters more than the piece
+      return Math.max(0, Math.min(bottom - window.innerHeight, spot.top - EDGE));
+    };
+
+    /** Points the bubble at a box, scrolling just enough to show it. */
+    const place = (box: DOMRect) => {
+      const { origin, below, top } = spotFor(box);
+      const { offsetWidth: width } = bubble;
       const middle = box.left + box.width / 2;
       const furthest = document.documentElement.clientWidth - width - EDGE;
       const left = Math.max(EDGE, Math.min(furthest, middle - width / 2));
-      const above = box.top - TAIL - height;
-      const below = above < Math.max(0, origin.top);
       const tail = Math.max(18, Math.min(width - 18, middle - left));
+      const distance = outOfView(box);
+      if (distance) window.scrollBy({ top: distance, behavior: still ? 'auto' : 'smooth' });
       bubble.toggleAttribute('data-below', below);
       bubble.style.left = `${left - origin.left}px`;
-      bubble.style.top = `${(below ? box.bottom + TAIL : above) - origin.top}px`;
+      bubble.style.top = `${top - origin.top}px`;
       bubble.style.setProperty('--tail', `${tail}px`);
     };
 
@@ -532,7 +554,9 @@
     // Brushing past a piece pushes it the way the pointer is going
     svg.addEventListener('pointermove', (event) => {
       const node = nodeAt(event);
-      if (node && event.pointerType === 'mouse') nudge(node, -event.movementX * 0.03);
+      if (!node || event.pointerType !== 'mouse') return;
+      drag = DRAG;
+      nudge(node, -event.movementX * 0.03);
     });
 
     // Pressing a piece pushes it away from the side that was pressed. The piece is
@@ -542,6 +566,7 @@
       const node = nodeAt(event);
       pressed = node ? (event.target as Element) : null;
       if (!node) return;
+      drag = DRAG;
       const box = node.el.getBoundingClientRect();
       nudge(node, event.clientX < box.left + box.width / 2 ? -3 : 3);
     });
@@ -562,8 +587,15 @@
     let previous: Node | undefined;
     document.querySelector('[data-nudge]')?.addEventListener('click', () => {
       const others = pieces.filter((node) => node !== previous);
-      const node = others[Math.floor(Math.random() * others.length)];
+      // Choose from the pieces that can speak without the page moving. If none can,
+      // take the one that needs the least scrolling.
+      const away = (node: Node) => Math.abs(outOfView(drawingOf(node.el)));
+      const inView = others.filter((node) => away(node) === 0);
+      const node = inView.length
+        ? inView[Math.floor(Math.random() * inView.length)]
+        : others.reduce((near, next) => (away(next) < away(near) ? next : near));
       previous = node;
+      drag = DRAG;
       nudge(node, Math.random() < 0.5 ? -3 : 3);
       speak(node.el.dataset.piece as Piece, drawingOf(node.el));
     });

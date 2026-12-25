@@ -16,7 +16,7 @@ interface Props {
 
 const { items } = Astro.props;
 const labelled = items.some((item) => item.title);
-const column = Math.round(49 / items.length);
+const column = Math.round(56 / items.length);
 ---
 
 <figure class="figure figure-wide">
@@ -28,7 +28,7 @@ const column = Math.round(49 / items.length);
             src={item.src}
             alt={item.alt}
             widths={[320, 560, 840, item.src.width].filter((w) => w <= item.src.width)}
-            sizes={`(max-width: 52rem) calc(100vw - 2.5rem), ${column}rem`}
+            sizes={`(max-width: 34rem) calc(100vw - 2.5rem), (min-width: 120rem) ${column}vw, ${column}rem`}
           />
           {item.title && (
             <div class="figure-label">

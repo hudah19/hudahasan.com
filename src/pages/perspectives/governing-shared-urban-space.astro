@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import DevNote from '../../components/DevNote.astro';
+import NextPage from '../../components/NextPage.astro';
 import PageHead from '../../components/PageHead.astro';
 
 // In order, from least to most private-sector involvement and risk.
@@ -40,17 +41,22 @@ const models = [
   <PageHead
     title="Governing shared urban space"
     subtitle="Digital public infrastructure for private-public urban governance models"
-    note={['Research, 2026', 'Visual Analytics Lab', 'OCAD University']}
+    note={['10th International Conference on Urban e-Planning', 'online', 'April 2026']}
   />
 
-  <div class="grid">
-    <div class="text prose">
-      <p>
-        Some parks and plazas belong to private owners who must keep them open to everyone. Who should run
-        them, and what shared digital systems do they need? We reviewed case studies, interviewed experts
-        in design, planning and public space, and compared five models.
-      </p>
-    </div>
+  <div class="text">
+    <p>
+      Some parks and plazas belong to private owners who have to keep them open to everyone. Who should
+      run them, and what shared digital systems do they need? I presented our research on both questions
+      at the 10th International Conference on Urban e-Planning.
+    </p>
+
+    <h2>Five ways to share a space</h2>
+    <p>
+      We reviewed case studies, interviewed experts in design, planning and public space, and compared
+      five models. They range from parks that a city owns and partners run, to land that comes to belong
+      to its community.
+    </p>
   </div>
 
   <figure class="figure figure-wide">
@@ -76,23 +82,35 @@ const models = [
     </figcaption>
   </figure>
 
-  <div class="grid">
-    <div class="text prose">
-      <p>
-        All five need some of the same things, such as digital identity, payments and data exchange. But a
-        conservancy also needs sales terminals and sensors, while a land trust needs public Wi-Fi and a
-        portal for its volunteers. One standard will not fit them all.
-      </p>
-    </div>
-  </div>
+  <div class="text">
+    <h2>What each one needs</h2>
+    <p>
+      Digital public infrastructure is the set of shared systems behind everyday services, such as digital
+      identity, payments and data exchange. All five models need those. But a conservancy also needs sales
+      terminals and sensors, while a land trust needs public <span class="whole">Wi-Fi</span> and a portal for its volunteers.
+    </p>
+    <p>
+      So I argued against one standard for every space. The technology should suit the way a space is run,
+      and the public should have a say from the start.
+    </p>
 
-  <div class="grid after-text">
-    <p class="text credits">
-      Funded by the Ontario Research Fund – Research Excellence (iCity 2.0), Mitacs, DiamondCorp and
-      Northcrest Developments. Presented at the 10th International Conference on Urban e-Planning, April
-      2026.
+    <h2>The Q&A, and what came next</h2>
+    <p>
+      The talk ended with a discussion and Q&A. Afterwards, I was invited to submit an abstract.
     </p>
   </div>
+
+  <p class="credits">
+    Funded by the Ontario Research Fund – Research Excellence (iCity 2.0), Mitacs, DiamondCorp and
+    Northcrest Developments.
+  </p>
+
+  <NextPage
+    label="Next"
+    title="AI-informed foresight for city building"
+    href="/perspectives/ai-informed-foresight/"
+    all={{ label: 'All perspectives', href: '/perspectives/' }}
+  />
 
   <DevNote>Add a link to the paper if it is published.</DevNote>
 </Base>

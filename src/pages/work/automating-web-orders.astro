@@ -1,7 +1,10 @@
 ---
 import Base from '../../layouts/Base.astro';
+import NextProject from '../../components/NextProject.astro';
 import PageHead from '../../components/PageHead.astro';
+import ProjectHero from '../../components/ProjectHero.astro';
 
+const slug = 'automating-web-orders';
 const before = [
   'Switch on filters by hand in the SAP order template',
   'Separate cash on delivery from prepaid',
@@ -14,41 +17,40 @@ const before = [
 <Base
   title="Automating web orders"
   description="How a five-step manual process for web orders at Oxford University Press became three, using Excel macros and Power Automate. An internship project by Huda Hasan."
+  image="orders"
 >
   <PageHead
     title="Automating web orders"
     subtitle="Faster order processing at Oxford University Press"
-    note={['Internship, June–July 2022', 'Customer Service Operations', 'Karachi']}
+    note={['Internship', 'Customer Service Operations', 'Karachi', 'June–July 2022']}
   />
 
-  <div class="grid">
-    <div class="text prose">
-      <p>
-        When I joined Customer Service Operations, web orders were sorted by hand. Someone filtered them by
-        whether they were local or imported, already entered in SAP and approved for payment, then emailed
-        each location to process its share.
-      </p>
-    </div>
+  <ProjectHero {slug} />
+
+  <div class="text">
+    <p>
+      When I joined Customer Service Operations as an intern, web orders were sorted by hand. Someone
+      checked whether each one was local or imported, entered in SAP and approved for payment, then
+      emailed every location its share.
+    </p>
   </div>
 
   <figure class="figure figure-wide">
     <div class="diagram">
-      <ol class="line line-open">{before.map((step) => <li>{step}</li>)}</ol>
+      <ol class="line">{before.map((step) => <li>{step}</li>)}</ol>
     </div>
     <figcaption class="note">The old process: five steps, all manual.</figcaption>
   </figure>
 
-  <div class="grid">
-    <div class="text prose">
-      <p>
-        Most of the work was repetition: the same filters, the same two files, the same email. Those were
-        the parts to automate.
-      </p>
-      <p>
-        I wrote macros in Excel that run on the unfiltered orders and create both files. A Power Automate
-        flow then reads the rows, lays them out as a table and emails it to the right people.
-      </p>
-    </div>
+  <div class="text">
+    <p>
+      Most of it was repetition: the same filters, the same two files, the same email. Those were the
+      parts to automate.
+    </p>
+    <p>
+      I wrote Excel macros that sort the orders and create both files. Then I set up a Power Automate flow
+      that reads the rows, lays them out as a table and emails it to the right people.
+    </p>
   </div>
 
   <figure class="figure figure-wide">
@@ -101,16 +103,14 @@ const before = [
     <figcaption class="note">The new process: three steps.</figcaption>
   </figure>
 
-  <div class="grid">
-    <div class="text prose">
-      <p>
-        That cut the time from order to delivery by a day. It also meant the team could stop writing the
-        same email over and over.
-      </p>
-    </div>
+  <div class="text">
+    <p>
+      It cut a day from the time between order and delivery, and nobody had to write the same email over
+      and over again.
+    </p>
   </div>
 
-  <div class="grid after-text">
-    <p class="text credits">Made with Excel, VBA, SAP and Power Automate.</p>
-  </div>
+  <p class="credits">Made with Excel, VBA, SAP and Power Automate.</p>
+
+  <NextProject {slug} />
 </Base>

@@ -1,16 +1,14 @@
 ---
-// One row of the monograph grid: a marginal note (dates, place, kind) beside
-// the entry's text. Separated from its neighbours by hairlines.
+// One item in a centred list: a small note (a date, a place), then the entry's text.
+// Separated from its neighbours by hairlines.
 interface Props {
-  note: (string | undefined)[];
+  note?: string;
 }
 
-const lines = Astro.props.note.filter(Boolean);
+const { note } = Astro.props;
 ---
 
-<div class="entry grid">
-  <p class="margin note">{lines.map((line) => <span>{line}</span>)}</p>
-  <div class="text">
-    <slot />
-  </div>
+<div class="entry">
+  {note && <p class="note">{note}</p>}
+  <slot />
 </div>

@@ -1,20 +1,21 @@
 /*
   Design tokens
   -------------
-  Palette: limestone paper and charcoal ink, with five poster colours. Blue is
-  the accent everywhere (links, focus, diagrams). Red, mustard, cream and lilac
-  belong to pictures: the mobile on Home and the project images.
+  Palette: white paper and charcoal ink, with five poster colours. Blue is the
+  accent everywhere (links, focus). Red, mustard, cream and lilac belong to
+  pictures and diagrams.
   Type: Playfair Display for headings, subtitles and pull quotes; Montserrat
   for everything else.
-  Layout: a monograph page. A narrow margin column carries dates, places and
-  notes beside a single reading column. Everything is left-aligned.
+  Layout: one centred column. Headings, notes, captions and short lines are
+  centred; paragraphs keep a straight left edge inside it, so they stay easy to
+  read. Pictures are centred and wider than the text.
 */
 
 :root {
-  --paper: #eeede8;
+  --paper: #fff;
   --ink: #2a2c2e;
   --ink-soft: #5e6064;
-  --rule: #c9c7c0;
+  --rule: #d8dae1;
 
   --blue: #4056a1;
   --red: #f13c20;
@@ -34,9 +35,9 @@
   --step-3: 1.875rem;
   --step-4: 2.75rem;
 
-  --measure: 35rem;
-  --margin-col: 11rem;
-  --gutter: 3rem;
+  --measure: 38rem; /* text */
+  --picture: 44rem; /* a picture or diagram */
+  --wide: 56rem; /* pictures side by side */
   --page-max: 66rem;
   --page-pad: clamp(1.25rem, 5vw, 3rem);
   --main-top: 4.5rem;
@@ -51,6 +52,8 @@
 }
 
 html {
+  /* Everything is sized in rem, so on very large screens the whole page grows with this */
+  font-size: clamp(100%, 100% + (100vw - 90rem) * 0.0045, 175%);
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
 }
@@ -64,6 +67,7 @@ body {
   line-height: 1.7;
   font-kerning: normal;
   font-variant-numeric: lining-nums proportional-nums;
+  overflow-wrap: break-word;
   text-rendering: optimizeLegibility;
 }
 
@@ -139,32 +143,35 @@ a:hover {
   padding-inline: var(--page-pad);
 }
 
-/* The two-column monograph grid: margin notes | reading column */
-.grid {
-  display: grid;
-  grid-template-columns: var(--margin-col) minmax(0, var(--measure));
-  column-gap: var(--gutter);
+/* The reading column */
+.text {
+  max-width: var(--measure);
+  margin-inline: auto;
 }
 
-.grid > .margin {
-  grid-column: 1;
-}
-
-.grid > .text {
-  grid-column: 2;
+.centred {
+  text-align: center;
 }
 
 /* ---------- Running head (site header) ---------- */
 
+/* The logo stands in the middle, with three links on each side of it */
 .masthead {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem 2rem;
-  padding-block: 1.125rem 1rem;
+  display: grid;
+  padding-block: 0.9375rem 0.8125rem;
   border-bottom: 1px solid var(--rule);
   font-size: var(--step--1);
+}
+
+.masthead > * {
+  grid-area: 1 / 1;
+  align-self: center;
+}
+
+.masthead-logo {
+  z-index: 1;
+  justify-self: center;
+  padding: 0.125rem 0.5rem;
 }
 
 .logo {
@@ -173,16 +180,25 @@ a:hover {
 }
 
 .masthead nav ul {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem 1.5rem;
+  display: grid;
+  grid-template-columns: repeat(3, 6.75rem) 7rem repeat(3, 6.75rem);
+  justify-content: center;
   padding: 0;
   list-style: none;
 }
 
+.masthead nav li:nth-child(4) {
+  grid-column: 5;
+}
+
+/* At least 44px tall, for thumbs */
 .masthead nav a {
-  text-decoration: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
   color: var(--ink-soft);
+  text-decoration: none;
 }
 
 .masthead nav a:hover {
@@ -207,11 +223,14 @@ main {
 }
 
 .page-head {
-  margin-bottom: 3.5rem;
+  max-width: var(--picture);
+  margin: 0 auto 3rem;
+  text-align: center;
 }
 
+/* Sizes that follow the width of the screen can't outgrow it when text is enlarged */
 .page-title {
-  font-size: var(--step-4);
+  font-size: min(var(--step-4), 12vw);
   font-weight: 400;
   line-height: 1.1;
   letter-spacing: -0.01em;
@@ -219,33 +238,52 @@ main {
 
 .page-subtitle {
   margin-top: 0.75rem;
-  font-size: var(--step-2);
+  font-size: min(var(--step-2), 8vw);
   font-style: italic;
   font-weight: 400;
   line-height: 1.3;
   color: var(--ink-soft);
 }
 
-.section-title {
-  font-size: var(--step-3);
-  font-weight: 400;
-  line-height: 1.2;
-  margin-bottom: 1.5rem;
+.page-head .note {
+  margin-top: 1rem;
 }
 
-.text > p + p,
-.prose > p + p {
+.section-title {
+  margin-bottom: 1.5rem;
+  font-size: min(var(--step-3), 9vw);
+  font-weight: 400;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.text > h2 {
+  margin-bottom: 1rem;
+  font-size: min(var(--step-2), 8vw);
+  font-weight: 500;
+  line-height: 1.25;
+  text-align: center;
+}
+
+.text > * + h2 {
+  margin-top: 3rem;
+}
+
+.text > p {
+  text-wrap: pretty;
+}
+
+.text > p + p {
   margin-top: 1.1em;
 }
 
-.text > p + ol,
+/* For words with a hyphen that shouldn’t split over two lines */
+.whole {
+  white-space: nowrap;
+}
+
 .text > p + ul,
-.text > p + table,
-.text > p + dl,
-.text > ol + p,
-.text > ul + p,
-.text > table + p,
-.text > dl + p {
+.text > ul + p {
   margin-top: 1.25em;
 }
 
@@ -258,63 +296,63 @@ main {
   scroll-margin-top: 1.5rem;
 }
 
-/* Marginal notes: small sans, aligned to the first line of the text beside them */
+/* Dates, places and captions: small, on one line, separated by commas */
 .note {
   font-size: var(--step--1);
-  line-height: 1.5;
-  padding-top: 0.3rem;
+  line-height: 1.55;
 }
 
-.note > span {
-  display: block;
+.note > span + span::before {
+  content: ', ';
 }
 
-.note > span + span {
-  color: var(--ink-soft);
-}
-
-/* ---------- Entries (a row of margin note + text, separated by hairlines) ---------- */
+/* ---------- Entries (a list of titles, separated by hairlines) ---------- */
 
 .entries {
-  max-width: calc(var(--margin-col) + var(--gutter) + var(--measure));
+  max-width: var(--picture);
+  margin-inline: auto;
   border-top: 1px solid var(--rule);
+  text-align: center;
 }
 
 .entry {
-  padding-block: 1.5rem 1.75rem;
+  max-width: none;
+  padding-block: 1.75rem 2rem;
   border-bottom: 1px solid var(--rule);
 }
 
+.entry .note {
+  margin-bottom: 0.4rem;
+  color: var(--ink-soft);
+}
+
 .entry-title {
-  font-size: var(--step-2);
+  font-size: min(var(--step-2), 8vw);
   font-weight: 500;
   line-height: 1.25;
 }
 
 .entry-title a {
   text-decoration-thickness: 1px;
+  overflow-wrap: anywhere;
 }
 
 .entry-meta {
-  margin-top: 0.25rem;
+  margin-top: 0.4rem;
   font-size: var(--step--1);
   color: var(--ink-soft);
 }
 
-.text > .entry-meta + .entry-meta {
-  margin-top: 0.15rem;
-}
-
 .entry-body {
-  margin-top: 0.75rem;
+  max-width: var(--measure);
+  margin: 0.75rem auto 0;
+  text-wrap: balance;
 }
 
-/* ---------- Lists, tables, definition lists ---------- */
+/* ---------- Lists ---------- */
 
 .text ul,
-.text ol,
-ul.text,
-ol.text {
+.text ol {
   padding-left: 1.25em;
 }
 
@@ -322,7 +360,7 @@ ol.text {
   margin-top: 0.4em;
 }
 
-/* ---------- Project lists: note | title and summary | image ---------- */
+/* ---------- The gallery on Work: a picture with its title and summary underneath ---------- */
 
 .gallery {
   display: grid;
@@ -330,6 +368,7 @@ ol.text {
   gap: 3.5rem 2.5rem;
   padding: 0;
   list-style: none;
+  text-align: center;
 }
 
 .project-image {
@@ -356,24 +395,43 @@ ol.text {
   object-fit: cover;
 }
 
-/* Black-and-white photos take the colour behind them */
-.project-image .photo {
-  mix-blend-mode: multiply;
+/* The same picture, opening the project's own page */
+.project-hero {
+  max-width: var(--wide);
+  aspect-ratio: 2 / 1;
+  margin: 0 auto 3rem;
+  background: var(--plate, var(--cream));
+}
+
+.project-hero img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
 
 /* ---------- Project pages: quotations, figures, credits ---------- */
 
 /* A question or statement the project turned on */
 .text blockquote {
-  margin-block: 1.6rem;
-  font-size: var(--step-2);
+  margin-block: 1.75rem;
+  font-size: min(var(--step-2), 8vw);
   font-style: italic;
   font-weight: 400;
   line-height: 1.4;
+  text-align: center;
 }
 
 .figure {
-  margin-block: 3.5rem;
+  max-width: var(--picture);
+  margin: 3rem auto;
+}
+
+.figure-wide {
+  max-width: var(--wide);
+}
+
+.figure-narrow {
+  max-width: 26rem;
 }
 
 .figure img {
@@ -381,29 +439,16 @@ ol.text {
   height: auto;
 }
 
-/* Diagrams drawn on white take the colour of the paper */
-.figure .on-paper {
-  mix-blend-mode: multiply;
-}
-
-/* By default the caption sits in the margin, as notes do beside text */
 .figure figcaption {
-  padding-top: 0;
+  max-width: var(--measure);
+  margin: 0.9rem auto 0;
   color: var(--ink-soft);
+  text-align: center;
+  text-wrap: balance;
 }
 
 .figure figcaption a {
   color: var(--ink);
-}
-
-/* Wide figures span both columns, with the caption below */
-.figure-wide {
-  max-width: calc(var(--margin-col) + var(--gutter) + var(--measure));
-}
-
-.figure-wide figcaption {
-  max-width: var(--measure);
-  margin-top: 0.75rem;
 }
 
 .figure-row {
@@ -416,36 +461,108 @@ ol.text {
 .diagram {
   font-size: var(--step--1);
   line-height: 1.5;
+  overflow-wrap: anywhere;
+  text-align: center;
 }
 
 .figure-label {
-  margin-top: 0.6rem;
+  margin-top: 0.75rem;
   color: var(--ink-soft);
 }
 
 .figure-title,
 .diagram strong {
   display: block;
+  text-wrap: balance;
   color: var(--ink);
   font-weight: 600;
 }
 
-.after-text {
-  margin-top: 3rem;
+.credits {
+  max-width: var(--measure);
+  margin: 3.5rem auto 0;
+  font-size: var(--step--1);
+  line-height: 1.6;
+  color: var(--ink-soft);
+  text-align: center;
+  text-wrap: balance;
 }
 
-.credits {
-  padding-top: 1rem;
+/* What to read next, at the foot of a project page */
+.next {
+  max-width: var(--picture);
+  margin: 4.5rem auto 0;
+  padding-top: 2rem;
   border-top: 1px solid var(--rule);
-  font-size: var(--step--1);
-  line-height: 1.55;
+  text-align: center;
+}
+
+.next .note {
   color: var(--ink-soft);
 }
 
-/* ---------- Diagrams redrawn from project slides ---------- */
+.next .entry-title {
+  margin-top: 0.25rem;
+}
+
+.next .all {
+  display: inline-block;
+  margin-top: 0.75rem;
+  padding-block: 0.7rem;
+  font-size: var(--step--1);
+}
+
+/* ---------- Trend cards ---------- */
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.cards a {
+  display: grid;
+  grid-template: auto 1fr / minmax(0, 1fr);
+  height: 100%;
+  background: var(--card);
+  color: #fff;
+  text-decoration: none;
+}
+
+.cards strong {
+  display: grid;
+  place-items: center;
+  min-height: 4.25rem;
+  padding: 0.6rem 0.75rem 0.7rem;
+  font-size: var(--step--1);
+  font-weight: 600;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.cards a:hover strong {
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .cards a {
+    transition: rotate 0.2s;
+  }
+
+  .cards a:hover {
+    rotate: -1deg;
+  }
+}
+
+/* ---------- Diagrams ---------- */
 
 .diagram + figcaption {
-  margin-top: 1.25rem;
+  margin-top: 1.5rem;
 }
 
 .diagram ol {
@@ -455,6 +572,7 @@ ol.text {
   padding: 0;
   list-style: none;
   color: var(--ink-soft);
+  text-wrap: balance;
 }
 
 /* Five models as steps: taller means more private involvement and risk */
@@ -471,13 +589,6 @@ ol.text {
 .steps li > div:last-child {
   align-self: start;
   padding-top: 0.7rem;
-  border-top: 1px solid var(--ink);
-  margin-right: -1rem;
-  padding-right: 1rem;
-}
-
-.steps li:last-child > div:last-child {
-  margin-right: 0;
 }
 
 .steps .bar {
@@ -490,7 +601,7 @@ ol.text {
   margin-top: 0.4rem;
 }
 
-/* The Double Diamond: each half is one phase */
+/* The Double Diamond: each half is one phase, in its own colour */
 .phases {
   grid-template-columns: repeat(4, minmax(0, 1fr));
 }
@@ -501,45 +612,70 @@ ol.text {
   margin-bottom: 1rem;
 }
 
-/* Five points on a line: level for stages in time, or climbing (`rise`) for growing power */
+/* Cut-paper discs on a line, numbered in order. `rise` makes them climb. */
 .line {
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  --disc: 3.25rem;
+  grid-template-columns: repeat(var(--stops, 5), minmax(0, 1fr));
+  counter-reset: stop;
 }
 
 .line li {
   position: relative;
-  padding-top: 1.75rem;
-  color: var(--ink);
+  padding-top: calc(var(--disc) + 0.9rem);
+  counter-increment: stop;
 }
 
 .line li::before {
   content: '';
   position: absolute;
-  top: 0.4rem;
-  left: 0;
-  right: -1rem;
-  border-top: 1px solid var(--ink);
+  top: calc(var(--disc) / 2 - 1.5px);
+  left: 50%;
+  width: calc(100% + 1rem);
+  border-top: 3px solid var(--ink);
 }
 
 .line li:last-child::before {
-  right: calc(100% - 0.8rem);
+  display: none;
 }
 
 .line li::after {
-  content: '';
+  content: var(--label, counter(stop));
   position: absolute;
   top: 0;
-  left: 0;
-  width: 0.8rem;
-  height: 0.8rem;
-  border-radius: 50%;
-  background: var(--accent);
+  left: calc(50% - var(--disc) / 2);
+  display: grid;
+  place-items: center;
+  width: var(--disc);
+  height: var(--disc);
+  background: var(--fill, var(--blue));
+  clip-path: polygon(3% 48%, 15% 13%, 51% 1%, 88% 15%, 99% 55%, 74% 93%, 29% 98%);
+  color: var(--on-fill, #fff);
+  font-family: var(--heading);
+  font-size: var(--step-2);
+  font-weight: 500;
+  line-height: 1;
 }
 
-/* Work done by hand: hollow dots */
-.line-open li::after {
-  border: 1.5px solid var(--ink);
-  background: var(--paper);
+.line li:nth-child(5n + 2) {
+  --fill: var(--mustard);
+  --on-fill: var(--ink);
+}
+
+.line li:nth-child(5n + 3) {
+  --fill: var(--red);
+}
+
+.line li:nth-child(5n + 4) {
+  --fill: var(--lilac);
+  --on-fill: var(--ink);
+}
+
+.line-big {
+  --disc: 5.5rem;
+}
+
+.line-big li::after {
+  font-size: 2.25rem;
 }
 
 /* Three stages, each with its own small picture */
@@ -554,7 +690,7 @@ ol.text {
 .flow svg {
   width: 100%;
   max-width: 13rem;
-  margin-bottom: 0.9rem;
+  margin: 0 auto 0.9rem;
 }
 
 .flow .cut,
@@ -587,8 +723,8 @@ ol.text {
 
 .rise li {
   --drop: calc((5 - var(--level)) * var(--climb));
-  padding-top: calc(var(--drop) + 1.75rem);
-  color: inherit;
+  --label: '';
+  padding-top: calc(var(--drop) + var(--disc) + 0.9rem);
 }
 
 .rise li::after {
@@ -599,19 +735,19 @@ ol.text {
   display: none;
 }
 
-/* The slope runs from the centre of the first dot to the centre of the last */
+/* The slope runs from the centre of the first disc to the centre of the last */
 .rise::before {
   content: '';
   position: absolute;
-  top: 0.4rem;
-  left: 0.4rem;
-  width: calc((100% + 1rem) * 0.8);
+  top: calc(var(--disc) / 2);
+  left: calc((100% - 4rem) / 10);
+  right: calc((100% - 4rem) / 10);
   height: calc(var(--climb) * 4);
   background: linear-gradient(
     to bottom right,
-    transparent calc(50% - 1px),
+    transparent calc(50% - 1.5px),
     var(--ink) 50%,
-    transparent calc(50% + 1px)
+    transparent calc(50% + 1.5px)
   );
 }
 
@@ -619,7 +755,7 @@ ol.text {
 
 /* The name, with the mobile hanging from its letters */
 .title-page {
-  --name-size: clamp(5.5rem, 16.5vw, 8rem);
+  --name-size: min(16.5vw, 8rem);
   margin-top: -1.75rem;
   text-align: center;
 }
@@ -639,7 +775,7 @@ ol.text {
 }
 
 .title-art figcaption {
-  margin-top: 0.75rem;
+  margin-top: 0.25rem;
   color: var(--ink-soft);
   visibility: hidden;
 }
@@ -650,7 +786,8 @@ ol.text {
 }
 
 .title-art button {
-  padding: 0;
+  min-height: 2.75rem;
+  padding: 0 1rem;
   border: 0;
   background: none;
   color: inherit;
@@ -687,7 +824,7 @@ ol.text {
 
 /* Shown only while running `npm run dev`, to flag content still to be written */
 .dev-note {
-  margin-top: 1.5rem;
+  margin-top: 2.5rem;
   padding: 0.75rem 1rem;
   border: 1px dashed var(--accent);
   font-size: var(--step--1);
@@ -699,75 +836,18 @@ ol.text {
 .colophon {
   display: flex;
   flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 0.5rem 2rem;
+  justify-content: center;
+  gap: 0.25rem 2rem;
   padding-block: 1.5rem 2.5rem;
   border-top: 1px solid var(--rule);
   font-size: var(--step--1);
   color: var(--ink-soft);
+  text-align: center;
 }
 
-/* ---------- Small screens: margin notes move above the text ---------- */
+/* ---------- Small screens ---------- */
 
 @media (max-width: 52rem) {
-  .grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .grid > .margin,
-  .grid > .text {
-    grid-column: 1;
-  }
-
-  .note {
-    padding-top: 0;
-    margin-bottom: 0.4rem;
-  }
-
-  .page-head .note {
-    margin-bottom: 0.9rem;
-  }
-
-  .note > span {
-    display: inline;
-  }
-
-  .note > span + span::before {
-    content: ', ';
-  }
-
-  .figure > .text {
-    order: -1;
-  }
-
-  .steps {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .steps li {
-    grid-template: auto / 7rem minmax(0, 1fr);
-    column-gap: 1rem;
-    align-items: start;
-  }
-
-  .steps .bar {
-    width: calc(var(--level) * 20%);
-    height: 1.25rem;
-    justify-self: end;
-  }
-
-  .steps li > div:last-child,
-  .steps li:last-child > div:last-child {
-    margin: 0;
-    padding: 0 0 0 1rem;
-    border-top: 0;
-    border-left: 1px solid var(--ink);
-  }
-
-  .figure figcaption {
-    margin: 0.75rem 0 0;
-  }
-
   :root {
     --main-top: 3rem;
   }
@@ -775,72 +855,102 @@ ol.text {
   main {
     padding-bottom: 4rem;
   }
-}
 
-@media (max-width: 34rem) {
-  /* The name on two lines, and the mobile from edge to edge */
-  .title-page {
-    --name-size: clamp(5rem, 25vw, 9.5rem);
-    margin-top: 0;
+  /* The logo on its own line, with the links centred under it */
+  .masthead {
+    padding-block: 0.75rem 0.25rem;
   }
 
-  .display {
-    margin-top: -0.12em;
+  .masthead nav {
+    grid-row: 2;
+  }
+
+  .masthead nav ul {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .masthead nav a {
+    padding-inline: 0.7rem;
+  }
+}
+
+@media (max-width: 44rem) {
+  .cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+
+  .steps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .steps li {
+    grid-template: auto / minmax(0, 5fr) minmax(0, 12fr);
+    column-gap: 1rem;
+    align-items: start;
     text-align: left;
   }
 
-  .display-line {
-    display: block;
+  .steps .bar {
+    justify-self: end;
+    width: calc(var(--level) * 20%);
+    height: 1.25rem;
   }
 
-  .display-line + .display-line {
-    padding-left: 0.35em;
-  }
-
-  .title-art {
-    width: auto;
-    margin: calc(-0.15 * var(--name-size)) calc(-1 * var(--page-pad) + 0.25rem) 0;
-  }
-
-  .gallery {
-    grid-template-columns: minmax(0, 1fr);
-    row-gap: 2.75rem;
-  }
-
-  .entry-title {
-    font-size: 1.3125rem;
-  }
-
-  .figure-row {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .figure-row.labelled {
-    gap: 1.25rem;
-  }
-
-  .labelled .figure-cell {
-    display: grid;
-    grid-template-columns: 8rem minmax(0, 1fr);
-    column-gap: 1rem;
-  }
-
-  .labelled .figure-label {
-    margin-top: 0;
+  .steps li > div:last-child {
+    padding-top: 0;
   }
 
   .phases {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .line,
-  .flow {
+  /* No longer under its own half of a diamond, so each phase shows its colour */
+  .phases li {
+    padding-top: 0.6rem;
+    border-top: 0.375rem solid var(--phase);
+  }
+
+  /* Diagrams that ran across now run down, as a list in the middle of the page */
+  .diagram .line,
+  .diagram .flow {
     grid-template-columns: minmax(0, 1fr);
+    max-width: 21rem;
+    margin-inline: auto;
+    gap: 1.25rem;
+    text-align: left;
+  }
+
+  .line li {
+    display: grid;
+    align-content: center;
+    min-height: var(--disc);
+    padding: 0 0 0 calc(var(--disc) + 1rem);
+  }
+
+  .line li::after {
+    top: 0;
+    left: 0;
+  }
+
+  .line li:not(:last-child)::before {
+    display: block;
+    top: calc(var(--disc) / 2);
+    bottom: -2.5rem;
+    left: calc(var(--disc) / 2 - 1.5px);
+    width: 0;
+    border-top: 0;
+    border-left: 3px solid var(--ink);
+  }
+
+  .rise::before {
+    display: none;
   }
 
   .flow li {
     display: grid;
-    grid-template-columns: 7rem minmax(0, 1fr);
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
     column-gap: 1.25rem;
     align-items: center;
   }
@@ -848,35 +958,49 @@ ol.text {
   .flow svg {
     margin-bottom: 0;
   }
+}
 
-  .line li {
-    padding: 0 0 0.5rem 1.75rem;
+@media (max-width: 34rem) {
+  /* The name on two lines, and the mobile from edge to edge */
+  .title-page {
+    --name-size: min(25vw, 9.5rem);
+    margin-top: -0.75rem;
   }
 
-  .line li::before,
-  .line li:last-child::before {
-    top: 0.4rem;
-    right: auto;
-    bottom: -1.4rem;
-    left: 0.4rem;
-    border-top: 0;
-    border-left: 1px solid var(--ink);
-  }
-
-  .line li:last-child::before {
-    display: none;
-  }
-
-  .line li::after {
-    top: 0.25rem;
-  }
-
-  .rise::before {
-    display: none;
-  }
-
-  .rise li:not(:last-child)::before {
+  .display-line {
     display: block;
+  }
+
+  .title-art {
+    width: auto;
+    margin: calc(-0.1 * var(--name-size)) calc(-1 * var(--page-pad) + 0.25rem) 0;
+  }
+
+  .gallery {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 2.75rem;
+  }
+
+  .project-hero {
+    aspect-ratio: 3 / 2;
+    margin-bottom: 2.25rem;
+  }
+
+  /* Two across, or one when the text is enlarged */
+  .cards {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr));
+  }
+
+  .figure {
+    margin-block: 2.5rem;
+  }
+
+  .figure-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .figure-row.labelled {
+    gap: 2rem;
   }
 }
 

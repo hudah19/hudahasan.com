@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Figure from '../../components/Figure.astro';
+import NextPage from '../../components/NextPage.astro';
 import PageHead from '../../components/PageHead.astro';
 import leveragePoints from '../../assets/projects/cic-leverage-points.jpg';
 import relationalMap from '../../assets/projects/cic-relational-map.jpg';
@@ -24,37 +25,32 @@ const paperUrl = 'https://openresearch.ocadu.ca/id/eprint/4712/';
   <PageHead
     title="Community Investment Cooperatives"
     subtitle="Building resilience within communities"
-    note={['Major research project, 2025', 'OCAD University']}
+    note={['Major research project', 'OCAD University', '2025']}
   />
 
-  <div class="grid">
-    <div class="text prose">
-      <p>
-        In a community investment cooperative, or CIC, residents pool their savings and invest in local
-        businesses. Most are in British Columbia and Alberta. I interviewed 18 people who work in the field
-        to find out what stands in the way in Ontario.
-      </p>
-    </div>
+  <div class="text">
+    <p>
+      In a community investment cooperative, or CIC, residents pool their savings and invest in local
+      businesses. Most are in British Columbia and Alberta. I interviewed 18 people who work in the field
+      to find out what stands in the way in Ontario.
+    </p>
   </div>
 
   <Figure
     src={relationalMap}
     alt="Twelve circles joined by curved arrows. Barriers: regulatory restrictions, regulatory relationships, deal flow precarity, unawareness, misconceptions and risk aversion. Enablers: community buy-in and partnerships in the existing system. Four more are unmarked: volunteer burnout, ad hoc funding collection, resource gaps and community dynamics."
-    onPaper
     enlarge
   >
     Barriers in rust, enablers in green. Lines show how each affects the others: green for a positive
     relationship, rust for a negative one, and thicker for a stronger one.
   </Figure>
 
-  <div class="grid">
-    <div class="text prose">
-      <p>
-        Securities rules make it costly for a small co-op to raise money from its own members. Few people
-        know CICs exist, and some mistake them for charity. They take hold where neighbours already trust
-        one another.
-      </p>
-    </div>
+  <div class="text">
+    <p>
+      Securities rules make it costly for a small co-op to raise money from its own members. Few people
+      know CICs exist, and some mistake them for charity. They take hold where neighbours already trust
+      one another.
+    </p>
   </div>
 
   <figure class="figure figure-wide">
@@ -76,15 +72,20 @@ const paperUrl = 'https://openresearch.ocadu.ca/id/eprint/4712/';
     </figcaption>
   </figure>
 
-  <div class="grid">
-    <div class="text prose">
-      <p>
-        No single fix is enough. Regulators, institutions, investors and residents have to move together,
-        and those with the most power need to do the most to make room.
-      </p>
-      <p>
-        <a href={paperUrl}>Read the full paper</a>, in OCAD University’s Open Research Repository.
-      </p>
-    </div>
+  <div class="text">
+    <p>
+      No single fix is enough. Regulators, institutions, investors and residents have to move together,
+      and those with the most power need to do the most to make room.
+    </p>
+    <p>
+      <a href={paperUrl}>Read the full paper</a>, in OCAD University’s Open Research Repository.
+    </p>
   </div>
+
+  <NextPage
+    label="Next"
+    title="Governing shared urban space"
+    href="/perspectives/governing-shared-urban-space/"
+    all={{ label: 'All perspectives', href: '/perspectives/' }}
+  />
 </Base>

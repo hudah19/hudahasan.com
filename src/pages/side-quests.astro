@@ -14,7 +14,7 @@ import { volunteering } from '../data/side-quests';
     <div class="entries">
       {
         volunteering.map((item) => (
-          <Entry note={[item.period]}>
+          <Entry note={item.period}>
             <h3 class="entry-title">
               {item.url ? <a href={item.url}>{item.title}</a> : item.title}
             </h3>
