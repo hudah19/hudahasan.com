@@ -1,28 +1,102 @@
 ---
+import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
-import Entry from '../components/Entry.astro';
 import PageHead from '../components/PageHead.astro';
 import SectionTitle from '../components/SectionTitle.astro';
-import { volunteering } from '../data/side-quests';
+import { certificates, volunteering } from '../data/side-quests';
 ---
 
-<Base title="Side quests" description="Volunteer experience and other side quests by Huda Hasan.">
+<Base
+  title="Side quests"
+  description="Volunteer experience, certificates and other side quests by Huda Hasan."
+>
   <PageHead title="Side quests" />
 
   <section class="section" aria-labelledby="volunteering">
     <SectionTitle id="volunteering">Volunteer experience</SectionTitle>
-    <div class="entries">
+    <ul class="quests">
       {
-        volunteering.map((item) => (
-          <Entry note={item.period}>
-            <h3 class="entry-title">
-              {item.url ? <a href={item.url}>{item.title}</a> : item.title}
-            </h3>
-            {item.detail && <p class="entry-meta">{item.detail}</p>}
-            {item.summary && <p class="entry-body">{item.summary}</p>}
-          </Entry>
+        volunteering.map(({ title, detail, period, summary, url, badge }) => (
+          <li>
+            <img src={badge.src} width={badge.width} height={badge.height} alt="" />
+            <h3>{url ? <a href={url}>{title}</a> : title}</h3>
+            <p class="entry-meta">{[detail, period].filter(Boolean).join(', ')}</p>
+            {summary && <p class="entry-body">{summary}</p>}
+          </li>
         ))
       }
-    </div>
+    </ul>
+  </section>
+
+  <section class="section" aria-labelledby="certificates">
+    <SectionTitle id="certificates">Certificates</SectionTitle>
+    <ul class="certificates">
+      {
+        certificates.map(({ id, title, from, date, image, plate, copies }) => (
+          <li>
+            <div class="project-image" style={`--plate: var(--${plate})`}>
+              <img src={image.src} width={image.width} height={image.height} alt="" />
+            </div>
+            {/* Without the script, the link opens the picture of the certificate */}
+            <h3>
+              <a href={copies[0].image.src} data-opens={id} aria-haspopup="dialog">
+                {title}
+              </a>
+            </h3>
+            <p class="entry-meta">
+              {from}, {date}
+            </p>
+          </li>
+        ))
+      }
+    </ul>
+    {
+      certificates.map(({ id, title, from, date, copies }) => (
+        <dialog class="viewer" id={id} aria-labelledby={`${id}-title`}>
+          <div class="viewer-head">
+            <h2 id={`${id}-title`}>{title}</h2>
+            <button type="button">Close</button>
+          </div>
+          {copies.map(({ image, name }) => (
+            <figure>
+              <Image
+                src={image}
+                alt={`Certificate of completion for ${title}${name ? `, ${name}` : ''}, awarded to Huda Hasan by ${from}, ${date}.`}
+                widths={[640, 1040, 1600, 2000]}
+                sizes="(max-width: 58rem) calc(100vw - 4.5rem), 53rem"
+              />
+              <figcaption class="note">
+                {name && `${name}. `}
+                <a href={image.src}>View full size</a>
+              </figcaption>
+            </figure>
+          ))}
+        </dialog>
+      ))
+    }
   </section>
 </Base>
+
+<script>
+  // Opens a certificate over the page. Escape closes it, and so does a click outside it.
+  for (const link of document.querySelectorAll<HTMLAnchorElement>('a[data-opens]')) {
+    const viewer = document.getElementById(link.dataset.opens!) as HTMLDialogElement;
+    link.addEventListener('click', (event) => {
+      // Leave "open in a new tab" alone
+      if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+      event.preventDefault();
+      viewer.showModal();
+      viewer.scrollTop = 0;
+    });
+    viewer.querySelector('button')!.addEventListener('click', () => viewer.close());
+    viewer.addEventListener('click', (event) => {
+      const box = viewer.getBoundingClientRect();
+      const inside =
+        event.clientX >= box.left &&
+        event.clientX <= box.right &&
+        event.clientY >= box.top &&
+        event.clientY <= box.bottom;
+      if (event.target === viewer && !inside) viewer.close();
+    });
+  }
+</script>

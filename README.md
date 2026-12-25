@@ -30,11 +30,12 @@ While `npm run dev` is running, dashed blue boxes mark notes and content still t
 | Jobs, research assistantship and education; kept for later, as no page shows them at the moment | `src/data/experience.ts` |
 | What the mobile on Home says when clicked | `src/data/affirmations.ts` |
 | Publications and talks (Perspectives) | `src/data/perspectives.ts` |
-| Volunteering and other side quests | `src/data/side-quests.ts` |
+| Volunteering, certificates and other side quests | `src/data/side-quests.ts` |
 | Selected projects (Work) | `src/data/projects.ts` |
 | Project pages (Work) | one file each in `src/pages/work/` |
 | Research pages (Perspectives) | one file each in `src/pages/perspectives/` |
 | Images for both | `src/assets/projects/` |
+| Certificates and badges (Side quests) | `src/assets/side-quests/` |
 | Home, About, Contact wording | `src/pages/index.astro`, `about.astro`, `contact.astro` |
 
 Search for `TODO` to find what still needs filling in.
