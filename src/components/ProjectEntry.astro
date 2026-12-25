@@ -1,6 +1,6 @@
 ---
 // One project in the gallery: a large picture with its title and a short text underneath.
-import type { Project } from '../data/projects';
+import { categories, type Project } from '../data/projects';
 
 interface Props {
   project: Project;
@@ -11,7 +11,7 @@ const { image } = project;
 const href = `/work/${project.slug}/`;
 ---
 
-<li class="project">
+<li class="project" data-category={project.category}>
   {/* The picture repeats the title's link, so it is hidden from keyboards and screen readers */}
   <a
     class="project-image"
@@ -23,6 +23,6 @@ const href = `/work/${project.slug}/`;
     <img src={image.src} width={image.width} height={image.height} alt="" />
   </a>
   <h3 class="entry-title"><a href={href}>{project.title}</a></h3>
-  <p class="entry-meta">{project.kind}, {project.year}</p>
   <p class="entry-body">{project.summary}</p>
+  <p class="tag">{categories[project.category]}</p>
 </li>

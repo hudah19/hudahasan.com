@@ -28,10 +28,28 @@ const before = [
   <ProjectHero {slug} />
 
   <div class="text">
+    <h2>The context</h2>
     <p>
       When I joined Customer Service Operations as an intern, web orders were sorted by hand. Someone
       checked whether each one was local or imported, entered in SAP and approved for payment, then
       emailed every location its share.
+    </p>
+
+    <h2>My role and process</h2>
+    <p>
+      I started with a service blueprint. I followed a web order from the moment it came in to the moment
+      the right location heard about it, and mapped each step behind the scenes. Most of it was
+      repetition: the same filters, the same two files, the same email. Those were the parts to automate.
+    </p>
+    <p>
+      Then I built the automation. I wrote Excel macros that sort the orders and create both files. Next, I
+      set up a Power Automate flow that reads the rows, lays them out as a table and emails it to the right
+      people.
+    </p>
+
+    <h2>The deliverable</h2>
+    <p>
+      I put the current and future process side by side in a Canva deck, with a run-through of each step.
     </p>
   </div>
 
@@ -39,19 +57,8 @@ const before = [
     <div class="diagram">
       <ol class="line">{before.map((step) => <li>{step}</li>)}</ol>
     </div>
-    <figcaption class="note">The old process: five steps, all manual.</figcaption>
+    <figcaption class="note">Before: five steps, all manual.</figcaption>
   </figure>
-
-  <div class="text">
-    <p>
-      Most of it was repetition: the same filters, the same two files, the same email. Those were the
-      parts to automate.
-    </p>
-    <p>
-      I wrote Excel macros that sort the orders and create both files. Then I set up a Power Automate flow
-      that reads the rows, lays them out as a table and emails it to the right people.
-    </p>
-  </div>
 
   <figure class="figure figure-wide">
     <div class="diagram">
@@ -100,17 +107,18 @@ const before = [
         </li>
       </ol>
     </div>
-    <figcaption class="note">The new process: three steps.</figcaption>
+    <figcaption class="note">After: three steps.</figcaption>
   </figure>
 
   <div class="text">
+    <h2>The impact</h2>
     <p>
       It cut a day from the time between order and delivery, and nobody had to write the same email over
       and over again.
     </p>
   </div>
 
-  <p class="credits">Made with Excel, VBA, SAP and Power Automate.</p>
+  <p class="credits">Made with Excel, VBA, SAP, Power Automate and Canva.</p>
 
   <NextProject {slug} />
 </Base>

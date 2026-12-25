@@ -1,0 +1,110 @@
+---
+import Base from '../../layouts/Base.astro';
+import FigureRow from '../../components/FigureRow.astro';
+import NextProject from '../../components/NextProject.astro';
+import PageHead from '../../components/PageHead.astro';
+import ProjectHero from '../../components/ProjectHero.astro';
+import hearts from '../../assets/projects/hub-team-hearts.jpg';
+import star from '../../assets/projects/hub-team-star.jpg';
+
+const slug = 'innovation-hub';
+const session = [
+  { name: 'Start with the challenge', text: 'Something students are finding hard, however vague' },
+  { name: 'Agree on what matters', text: 'Clear priorities, and an outcome for the session' },
+  { name: 'Work on it together', text: 'Interactive activities on a shared Miro board' },
+];
+---
+
+<Base
+  title="Design thinking at the Innovation Hub"
+  description="Weekly design thinking sessions for 35 students and staff at the University of Toronto’s Innovation Hub, planned and co-facilitated by Huda Hasan."
+  image="hub"
+>
+  <PageHead
+    title="Design thinking at the Innovation Hub"
+    subtitle="Weekly sessions with students and staff at the University of Toronto"
+    note={['Design thinking coordinator', 'May–November 2026']}
+  />
+
+  <ProjectHero {slug} />
+
+  <div class="text">
+    <h2>The context</h2>
+    <p>
+      The Innovation Hub is a student-led group that works with partners across the University of Toronto
+      to make life on campus better. The challenges that reached us were real, but rarely neat. Before
+      anyone could solve one, we had to agree on what it was.
+    </p>
+
+    <h2>My role and process</h2>
+    <p>
+      I planned and co-facilitated weekly design thinking sessions for a group of 35 students and staff.
+      For each one, I turned an open-ended student challenge into clear priorities and outcomes, then
+      designed interactive activities on Miro so that everyone could work on it together.
+    </p>
+    <p>
+      None of it was a solo job. I worked with a team of students and staff from different fields, and we
+      ran the sessions together. The Hub’s idea is to design with students, not just for them, and the
+      team is built the same way. We could also be very silly when a camera came out.
+    </p>
+    <p>
+      Working with them, I learned that people should always come first, whether we’re designing services,
+      programs or policies.
+    </p>
+  </div>
+
+  <FigureRow
+    items={[
+      {
+        src: star,
+        alt: 'Eight teammates outside a campus building on a sunny day, arms stretched up and out in all directions, some holding hands.',
+      },
+      {
+        src: hearts,
+        alt: 'Seven teammates under a tree outside a brick building. Some curve their arms over their heads, and others hold out their hands to the camera.',
+      },
+    ]}
+  >
+    Some of the team at the Innovation Hub.
+  </FigureRow>
+
+  <div class="text">
+    <h2>The deliverable</h2>
+    <p>
+      Every session followed the same path, from a vague challenge to something the group could act on.
+    </p>
+  </div>
+
+  <figure class="figure figure-wide">
+    <div class="diagram">
+      <ol class="line" style="--stops: 3">
+        {
+          session.map(({ name, text }) => (
+            <li>
+              <div>
+                <strong>{name}</strong>
+                {text}
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+    <figcaption class="note">How each session took shape.</figcaption>
+  </figure>
+
+  <div class="text">
+    <p>
+      I also coordinated what came out of the work: five written reports and more than 50 visual artifacts,
+      tracked in Excel and Notion.
+    </p>
+
+    <h2>The impact</h2>
+    <p>
+      The sessions brought the group into stronger agreement on the challenges students were facing, and
+      on the programming to meet them. We finished every deliverable three days ahead of schedule.
+    </p>
+  </div>
+
+  <NextProject {slug} />
+</Base>

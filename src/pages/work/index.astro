@@ -3,7 +3,11 @@ import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
 import ProjectEntry from '../../components/ProjectEntry.astro';
 import SectionTitle from '../../components/SectionTitle.astro';
-import { projects } from '../../data/projects';
+import { categories, projects } from '../../data/projects';
+
+const filters = Object.entries(categories).filter(([id]) =>
+  projects.some((project) => project.category === id),
+);
 ---
 
 <Base title="Work" description="Selected projects by Huda Hasan in strategic foresight and design.">
@@ -11,6 +15,19 @@ import { projects } from '../../data/projects';
 
   <section class="section" aria-labelledby="projects">
     <SectionTitle id="projects">Selected projects</SectionTitle>
+    {/* Choosing a type hides the other projects. The rules are in global.css, under "The gallery on Work" */}
+    <fieldset class="filter">
+      <legend class="visually-hidden">Show projects by type</legend>
+      <label><input type="radio" name="type" value="all" checked />All</label>
+      {
+        filters.map(([id, label]) => (
+          <label data-category={id}>
+            <input type="radio" name="type" value={id} />
+            {label}
+          </label>
+        ))
+      }
+    </fieldset>
     <ul class="gallery">
       {projects.map((project) => <ProjectEntry project={project} />)}
     </ul>

@@ -291,6 +291,16 @@ main {
   color: var(--ink-soft);
 }
 
+/* Read out by screen readers, but not shown */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 /* Keep a little space above a heading reached by a link */
 [id] {
   scroll-margin-top: 1.5rem;
@@ -362,13 +372,110 @@ main {
 
 /* ---------- The gallery on Work: a picture with its title and summary underneath ---------- */
 
+/* Two across; one on its own sits in the middle */
 .gallery {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 3.5rem 2.5rem;
   padding: 0;
   list-style: none;
   text-align: center;
+}
+
+.project {
+  width: calc(50% - 1.25rem);
+}
+
+/* Each type of project has its own colour of paper, on its tag and its filter button */
+[data-category] {
+  --type: var(--lilac);
+}
+
+[data-category='process'] {
+  --type: var(--cream);
+}
+
+[data-category='research'] {
+  --type: color-mix(in srgb, var(--mustard) 55%, var(--paper));
+}
+
+.tag {
+  display: inline-block;
+  max-width: 100%;
+  margin-top: 1rem;
+  padding: 0.4rem 0.9rem 0.45rem;
+  background: var(--type);
+  clip-path: polygon(0 6%, 99% 0, 100% 92%, 0.75% 100%);
+  font-size: var(--step--1);
+  line-height: 1.4;
+  text-wrap: balance;
+}
+
+/* The filter needs :has(), so browsers without it show every project and no buttons */
+.filter {
+  display: none;
+}
+
+@supports selector(:has(*)) {
+  .filter {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+    min-width: 0;
+    margin: 0 0 3rem;
+    padding: 0;
+    border: 0;
+  }
+
+  .filter label {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-height: 2.75rem;
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--rule);
+    font-size: var(--step--1);
+    line-height: 1.4;
+    text-align: center;
+    cursor: pointer;
+  }
+
+  .filter label:hover {
+    border-color: var(--ink);
+  }
+
+  .filter label:has(:checked) {
+    border-color: var(--ink);
+    background: var(--type, var(--ink));
+  }
+
+  .filter label:first-of-type:has(:checked) {
+    color: var(--paper);
+  }
+
+  .filter label:has(:focus-visible) {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  /* The radio button covers its label, unseen, so that it can be clicked and tabbed to */
+  .filter input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  .filter:has([value='foresight']:checked) + .gallery > :not([data-category='foresight']),
+  .filter:has([value='process']:checked) + .gallery > :not([data-category='process']),
+  .filter:has([value='research']:checked) + .gallery > :not([data-category='research']) {
+    display: none;
+  }
 }
 
 .project-image {
@@ -977,8 +1084,11 @@ main {
   }
 
   .gallery {
-    grid-template-columns: minmax(0, 1fr);
     row-gap: 2.75rem;
+  }
+
+  .project {
+    width: 100%;
   }
 
   .project-hero {
@@ -1009,6 +1119,7 @@ main {
 @media print {
   .masthead nav,
   .skip-link,
+  .filter,
   .dev-note {
     display: none;
   }

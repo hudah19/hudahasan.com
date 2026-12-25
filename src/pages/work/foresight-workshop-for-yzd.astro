@@ -30,72 +30,27 @@ const session = [
   <ProjectHero {slug} />
 
   <div class="text">
+    <h2>The context</h2>
     <p>
       YZD is a new community planned on former airport lands in Toronto. We wanted to help its
       development team look decades ahead. What could change around the site, and what could they do
       about it?
     </p>
     <p>
+      Our research had turned up plenty of trends. What it couldn’t tell us was which ones mattered most
+      here, or whether our strategies would hold up. The people planning the site could.
+    </p>
+
+    <h2>My role and process</h2>
+    <p>
       I designed and delivered two stakeholder discovery sessions for eight of the developer’s leaders
-      and staff. We used strategic foresight to test our research with them, and to build alignment on
-      ESG and building priorities.
-    </p>
-
-    <h2>The trend cards</h2>
-    <p>
-      Our research had turned up far more trends than a group could discuss in one sitting. They came
-      from academic papers, policy, news and popular culture, as well as the developer’s own
-      consultations. We brought twelve, and gave each one a card.
-    </p>
-  </div>
-
-  <figure class="figure figure-wide">
-    <ul class="cards">
-      {
-        trendCards.map(({ title, colour, picture, card }) => (
-          <li>
-            <a href={card.src} style={`--card: ${colour}`}>
-              <Image
-                src={picture}
-                alt=""
-                widths={[240, 480, 720]}
-                sizes="(max-width: 34rem) 45vw, (max-width: 44rem) 30vw, 14rem"
-              />
-              <strong>{title}</strong>
-            </a>
-          </li>
-        ))
-      }
-    </ul>
-    <figcaption class="note">The twelve trends. Choose one to see the whole card.</figcaption>
-  </figure>
-
-  <div class="text">
-    <p>
-      Each card has a picture, a short description and a few strategies. “Small, Personal and Effective
-      Spaces” says that people still want places to meet in person, however much of life moves online.
-      Its strategies include murals and maker spaces, reusing old buildings, and community gardens.
+      and staff, from different departments. We used strategic foresight to test our research with them,
+      and to build alignment on ESG and building priorities.
     </p>
     <p>
-      A card takes a minute to read and is easy to disagree with. That made the cards a better way into
-      the conversation than a long report.
-    </p>
-  </div>
-
-  <Figure
-    src={smallSpaces}
-    alt="The trend card “Small, Personal and Effective Spaces”. A photo-like picture of people gathered around a small wooden pavilion on a grassy hill, above a short description and three strategies."
-    narrow
-    enlarge
-  >
-    One of the cards, as the groups saw it.
-  </Figure>
-
-  <div class="text">
-    <h2>The sessions</h2>
-    <p>
-      People from different departments worked in small groups. They looked for what each trend could
-      mean for the site, and stress-tested our strategies against what they knew.
+      The trends came from academic papers, policy, news and popular culture, as well as the developer’s
+      own consultations. We used AI to help summarise documents and spot gaps. That gave us far more than a
+      group could discuss in one sitting, so we brought twelve and split them between small groups.
     </p>
   </div>
 
@@ -124,15 +79,60 @@ const session = [
       <li>Which strategies would work here, and which wouldn’t?</li>
       <li>Which trends worry you most?</li>
     </ul>
-
-    <h2>Taking notes</h2>
     <p>
       I took extensive notes in both sessions: what people questioned, what they corrected and what they
-      added. They know the site far better than we do, and they raised local details that our research
-      had missed. The notes meant we could take those details back into the work.
+      added. They know the site far better than we do, and they raised local details that our research and
+      the AI had missed.
     </p>
 
-    <h2>What came of it</h2>
+    <h2>The deliverable</h2>
+    <p>
+      We gave each trend a card, with a picture, a short description and a few strategies. A card takes a
+      minute to read and is easy to disagree with. That made the cards a better way into the conversation
+      than a long report.
+    </p>
+  </div>
+
+  <figure class="figure figure-wide">
+    <ul class="cards">
+      {
+        trendCards.map(({ title, colour, picture, card }) => (
+          <li>
+            <a href={card.src} style={`--card: ${colour}`}>
+              <Image
+                src={picture}
+                alt=""
+                widths={[240, 480, 720]}
+                sizes="(max-width: 34rem) 45vw, (max-width: 44rem) 30vw, 14rem"
+              />
+              <strong>{title}</strong>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <figcaption class="note">The twelve trends. Choose one to see the whole card.</figcaption>
+  </figure>
+
+  <div class="text">
+    <p>
+      “Small, Personal and Effective Spaces” says that people still want places to meet in person, however
+      much of life moves online. Its strategies include murals and maker spaces, reusing old buildings, and
+      community gardens.
+    </p>
+  </div>
+
+  <Figure
+    src={smallSpaces}
+    alt="The trend card “Small, Personal and Effective Spaces”. A photo-like picture of people gathered around a small wooden pavilion on a grassy hill, above a short description and three strategies."
+    narrow
+    enlarge
+  >
+    One of the cards, as the groups saw it.
+  </Figure>
+
+  <div class="text">
+    <h2>The impact</h2>
     <p>
       The developer came away with strategies that fit the site better and worked across departments. The
       most relevant trends went on to shape our scenarios for YZD.
