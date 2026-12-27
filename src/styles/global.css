@@ -533,15 +533,26 @@ main {
   }
 }
 
-/* ---------- Skills on About: groups side by side, or stacked when there is no room ---------- */
+/* ---------- Skills on About: up to three groups side by side, or stacked when there is no room ---------- */
 
 .skills {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 2.25rem 1.5rem;
   max-width: var(--picture);
   margin-inline: auto;
   text-align: center;
+}
+
+.skills > div {
+  flex: 0 0 100%;
+}
+
+@media (min-width: 48rem) {
+  .skills > div {
+    flex-basis: calc((100% - 3rem) / 3);
+  }
 }
 
 .skills h3 {

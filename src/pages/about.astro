@@ -4,7 +4,12 @@ import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import SectionTitle from '../components/SectionTitle.astro';
 import portrait from '../assets/about/huda-hasan.webp';
-import { skillGroups } from '../data/skills';
+import { aiSkillGroups, skillGroups } from '../data/skills';
+
+const skillSections = [
+  { id: 'skills', title: 'Skills', groups: skillGroups },
+  { id: 'ai-skills', title: 'AI skills', groups: aiSkillGroups },
+];
 ---
 
 <Base title="About">
@@ -38,21 +43,23 @@ import { skillGroups } from '../data/skills';
     </div>
   </div>
 
-  <section class="section" aria-labelledby="skills">
-    <SectionTitle id="skills">Skills</SectionTitle>
-    <div class="skills">
-      {
-        skillGroups.map(({ title, skills }) => (
-          <div>
-            <h3>{title}</h3>
-            <ul>
-              {skills.map((skill) => (
-                <li>{skill}</li>
-              ))}
-            </ul>
-          </div>
-        ))
-      }
-    </div>
-  </section>
+  {
+    skillSections.map(({ id, title, groups }) => (
+      <section class="section" aria-labelledby={id}>
+        <SectionTitle id={id}>{title}</SectionTitle>
+        <div class="skills">
+          {groups.map((group) => (
+            <div>
+              <h3>{group.title}</h3>
+              <ul>
+                {group.skills.map((skill) => (
+                  <li>{skill}</li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </section>
+    ))
+  }
 </Base>

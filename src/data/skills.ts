@@ -19,3 +19,15 @@ export const skillGroups: SkillGroup[] = [
     skills: ['MS Office Suite', 'VBA', 'Google Workspace', 'Power Automate and BI'],
   },
 ];
+
+// Shown under their own heading, below the skills above.
+export const aiSkillGroups: SkillGroup[] = [
+  {
+    title: 'Generative AI',
+    skills: ['Adobe Firefly', 'Midjourney'],
+  },
+  {
+    title: 'LLMs',
+    skills: ['Gemini', 'Claude', 'Copilot'],
+  },
+];
