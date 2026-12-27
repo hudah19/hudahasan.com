@@ -16,6 +16,6 @@ export const skillGroups: SkillGroup[] = [
   },
   {
     title: 'Office and automation',
-    skills: ['MS Office Suite', 'VBA', 'Power Automate and BI'],
+    skills: ['MS Office Suite', 'VBA', 'Google Workspace', 'Power Automate and BI'],
   },
 ];
