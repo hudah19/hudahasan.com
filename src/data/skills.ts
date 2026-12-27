@@ -23,7 +23,7 @@ export const skillGroups: SkillGroup[] = [
 // Shown under their own heading, below the skills above.
 export const aiSkillGroups: SkillGroup[] = [
   {
-    title: 'Generative AI',
+    title: 'Image generation',
     skills: ['Adobe Firefly', 'Midjourney'],
   },
   {
